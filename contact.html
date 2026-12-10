@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="聯絡 BENS 實驗室 - 國立清華大學奈米工程與微系統研究所">
+  <meta name="keywords" content="BENS, 聯絡, 清華大學, 生醫工程, 王玉麟">
+  <title>聯絡我們 - BENS 實驗室</title>
+
+  <!-- CSS 樣式 -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .contact-info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-4);
+      padding: var(--spacing-6);
+      background-color: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      border-left: 4px solid var(--color-secondary);
+      transition: var(--transition-all);
+    }
+
+    .contact-info-card:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: var(--font-size-xl);
+      flex-shrink: 0;
+    }
+
+    .contact-details h3 {
+      margin-bottom: var(--spacing-2);
+      color: var(--color-primary);
+    }
+
+    .contact-details p {
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .contact-details a {
+      color: var(--color-secondary);
+      text-decoration: none;
+      transition: var(--transition-all);
+    }
+
+    .contact-details a:hover {
+      text-decoration: underline;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 450px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-6);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: var(--spacing-2);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-primary);
+    }
+
+    .form-label .required {
+      color: var(--color-error);
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: var(--spacing-3) var(--spacing-4);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-base);
+      font-size: var(--font-size-base);
+      font-family: inherit;
+      transition: var(--transition-all);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .social-links {
+      display: flex;
+      gap: var(--spacing-4);
+      margin-top: var(--spacing-6);
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      background-color: var(--bg-secondary);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      font-size: var(--font-size-xl);
+      transition: var(--transition-all);
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .social-link.facebook:hover {
+      background-color: #1877F2;
+      color: white;
+    }
+
+    .social-link.twitter:hover {
+      background-color: #1DA1F2;
+      color: white;
+    }
+
+    .social-link.linkedin:hover {
+      background-color: #0A66C2;
+      color: white;
+    }
+
+    .social-link.youtube:hover {
+      background-color: #FF0000;
+      color: white;
+    }
+
+    .form-success {
+      display: none;
+      padding: var(--spacing-6);
+      background-color: rgba(76, 175, 80, 0.1);
+      border: 2px solid var(--color-success);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      color: var(--color-success);
+      margin-bottom: var(--spacing-6);
+    }
+
+    .form-success i {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="height: 50px; margin-right: var(--spacing-2); border-radius: var(--radius-base);">
+        BENS Lab
+      </a>
+
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="navbar-link" data-i18n="nav.home">首頁</a></li>
+        <li><a href="about.html" class="navbar-link" data-i18n="nav.about">關於我們</a></li>
+        <li><a href="members.html" class="navbar-link" data-i18n="nav.members">成員介紹</a></li>
+        <li><a href="research.html" class="navbar-link" data-i18n="nav.research">研究領域</a></li>
+        <li><a href="publications.html" class="navbar-link" data-i18n="nav.publications">論文發表</a></li>
+        <li><a href="news.html" class="navbar-link" data-i18n="nav.news">最新消息</a></li>
+        <li><a href="gallery.html" class="navbar-link" data-i18n="nav.gallery">照片集</a></li>
+        <li><a href="contact.html" class="navbar-link active" data-i18n="nav.contact">聯絡我們</a></li>
+      </ul>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-option active" data-lang="zh">中</span>
+        <span class="lang-separator">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="開啟選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <section class="hero" style="min-height: 300px;">
+    <div class="hero-content">
+      <h1 class="hero-title" data-i18n="contact.heroTitle">聯絡我們</h1>
+      <p class="hero-subtitle" data-i18n="contact.heroSubtitle">Contact Us</p>
+    </div>
+  </section>
+
+  <!-- 聯絡資訊 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="contact.contactInfo">聯絡資訊</h2>
+        <p class="section-description" data-i18n="contact.contactInfoDesc">
+          歡迎與我們聯繫，討論合作機會或詢問相關資訊
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6">
+        <!-- 地址 -->
+        <div class="contact-info-card">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-details">
+            <h3 data-i18n="contact.labAddress">實驗室地址</h3>
+            <p>
+              30013 新竹市東區光復路二段101號<br>
+              國立清華大學 奈米工程與微系統研究所<br>
+              台達館327室
+            </p>
+          </div>
+        </div>
+
+        <!-- 電話 -->
+        <div class="contact-info-card">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div class="contact-details">
+            <h3 data-i18n="contact.phone">聯絡電話</h3>
+            <p>
+              +886-3-571-5131<br>
+              &nbsp;&nbsp;• 轉分機 62405 (教授辦公室)<br>
+              &nbsp;&nbsp;• 轉分機 80159 (學生研究室)<br>
+              傳真：+886-3-571-8649<br>
+              辦公時間：週一至週五 09:00-17:00
+            </p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-info-card">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-details">
+            <h3 data-i18n="contact.email">電子郵件</h3>
+            <p>
+              王玉麟教授：<a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a><br>
+              實驗室信箱：<a href="mailto:benslab@nthu.edu.tw">benslab@nthu.edu.tw</a><br>
+              我們會盡快回覆您的訊息
+            </p>
+          </div>
+        </div>
+
+        <!-- 社交媒體 -->
+        <div class="contact-info-card">
+          <div class="contact-icon">
+            <i class="fas fa-share-alt"></i>
+          </div>
+          <div class="contact-details">
+            <h3 data-i18n="contact.socialMedia">社交媒體</h3>
+            <p data-i18n="contact.socialMediaDesc">追蹤我們的社交媒體，獲取最新動態與研究成果</p>
+            <div class="social-links">
+              <a href="#" class="social-link facebook" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-link twitter" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link linkedin" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="social-link youtube" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 地圖 -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="contact.labLocation">實驗室位置</h2>
+        <p class="section-description">
+          國立清華大學 奈米工程與微系統研究所
+        </p>
+      </div>
+
+      <div class="map-container">
+        <!-- Google Maps -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.3456789!2d120.99381!3d24.79567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3468360c4f0c35b7%3A0x3c9e6a6e5f3b8f7d!2z5ZyL56uL5riF6I-v5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--spacing-6);">
+        <p class="text-secondary">
+          <i class="fas fa-info-circle"></i>
+          <span data-i18n="contact.parkingNote">校園內提供汽車停車場與機車停車格，建議搭乘大眾運輸工具</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡表單 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="contact.contactForm">線上聯絡表單</h2>
+        <p class="section-description" data-i18n="contact.contactFormDesc">
+          請填寫以下表單，我們會盡快與您聯繫
+        </p>
+      </div>
+
+      <div style="max-width: 800px; margin: 0 auto;">
+        <!-- 成功訊息 -->
+        <div id="formSuccess" class="form-success">
+          <i class="fas fa-check-circle"></i>
+          <h3 data-i18n="contact.formSuccess">訊息已成功送出！</h3>
+          <p data-i18n="contact.formSuccessMsg">感謝您的來信，我們會盡快回覆您。</p>
+        </div>
+
+        <form id="contactForm" data-validate>
+          <div class="grid grid-cols-2 gap-6">
+            <!-- 姓名 -->
+            <div class="form-group">
+              <label for="name" class="form-label">
+                <span data-i18n="contact.formName">姓名</span> <span class="required">*</span>
+              </label>
+              <input type="text"
+                     id="name"
+                     name="name"
+                     class="form-input"
+                     placeholder="請輸入您的姓名"
+                     data-i18n-placeholder="contact.formNamePlaceholder"
+                     required>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="form-label">
+                <span data-i18n="contact.formEmail">電子郵件</span> <span class="required">*</span>
+              </label>
+              <input type="email"
+                     id="email"
+                     name="email"
+                     class="form-input"
+                     placeholder="example@email.com"
+                     required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <!-- 電話 -->
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                <span data-i18n="contact.formPhone">聯絡電話</span>
+              </label>
+              <input type="tel"
+                     id="phone"
+                     name="phone"
+                     class="form-input"
+                     placeholder="0912-345-678">
+            </div>
+
+            <!-- 身份 -->
+            <div class="form-group">
+              <label for="identity" class="form-label">
+                <span data-i18n="contact.formIdentity">身份</span> <span class="required">*</span>
+              </label>
+              <select id="identity"
+                      name="identity"
+                      class="form-select"
+                      required>
+                <option value="" data-i18n="contact.formSelect">請選擇</option>
+                <option value="student" data-i18n="contact.formStudent">學生</option>
+                <option value="researcher" data-i18n="contact.formResearcher">研究人員</option>
+                <option value="industry" data-i18n="contact.formIndustry">業界人士</option>
+                <option value="media" data-i18n="contact.formMedia">媒體</option>
+                <option value="other" data-i18n="contact.formOther">其他</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 主旨 -->
+          <div class="form-group">
+            <label for="subject" class="form-label">
+              <span data-i18n="contact.formSubject">主旨</span> <span class="required">*</span>
+            </label>
+            <input type="text"
+                   id="subject"
+                   name="subject"
+                   class="form-input"
+                   placeholder="請輸入主旨"
+                   data-i18n-placeholder="contact.formSubjectPlaceholder"
+                   required>
+          </div>
+
+          <!-- 訊息內容 -->
+          <div class="form-group">
+            <label for="message" class="form-label">
+              <span data-i18n="contact.formMessage">訊息內容</span> <span class="required">*</span>
+            </label>
+            <textarea id="message"
+                      name="message"
+                      class="form-textarea"
+                      placeholder="請輸入您想詢問或討論的內容..."
+                      data-i18n-placeholder="contact.formMessagePlaceholder"
+                      required></textarea>
+          </div>
+
+          <!-- 按鈕 -->
+          <div class="flex gap-4" style="justify-content: center;">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fas fa-paper-plane"></i> <span data-i18n="btn.sendMessage">送出訊息</span>
+            </button>
+            <button type="reset" class="btn btn-outline btn-lg">
+              <i class="fas fa-redo"></i> <span data-i18n="btn.reset">重新填寫</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="contact.faq">常見問題</h2>
+      </div>
+
+      <div style="max-width: 900px; margin: 0 auto;">
+        <div class="grid grid-cols-1 gap-6">
+          <!-- FAQ 1 -->
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">
+                <i class="fas fa-question-circle" style="color: var(--color-secondary);"></i>
+                <span data-i18n="contact.faq1Q">如何申請加入實驗室？</span>
+              </h3>
+              <p class="card-text" data-i18n="contact.faq1A">
+                歡迎對生物感測、奈米材料或微流體系統有興趣的同學申請加入。請透過 Email 聯繫王玉麟教授，並附上您的履歷、成績單及研究興趣說明。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">
+                <i class="fas fa-question-circle" style="color: var(--color-secondary);"></i>
+                <span data-i18n="contact.faq2Q">是否接受大學部學生進行專題研究？</span>
+              </h3>
+              <p class="card-text" data-i18n="contact.faq2A">
+                是的，我們歡迎有研究熱忱的大學部學生加入實驗室進行專題研究。請先了解實驗室的研究方向，並透過 Email 與我們聯繫。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">
+                <i class="fas fa-question-circle" style="color: var(--color-secondary);"></i>
+                <span data-i18n="contact.faq3Q">如何進行產學合作？</span>
+              </h3>
+              <p class="card-text" data-i18n="contact.faq3A">
+                我們提供多元的產學合作模式，包括技術諮詢、委託研究、技術轉移等。歡迎業界先進透過 Email 或電話與我們聯繫，討論合作細節。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">
+                <i class="fas fa-question-circle" style="color: var(--color-secondary);"></i>
+                <span data-i18n="contact.faq4Q">可以參觀實驗室嗎？</span>
+              </h3>
+              <p class="card-text" data-i18n="contact.faq4A">
+                可以的！歡迎有興趣的同學或訪客參觀實驗室。請提前透過 Email 或電話預約參訪時間，我們會安排專人為您介紹。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.labName">BENS 實驗室</h3>
+          <p>生物電子與奈米系統實驗室<br>
+          Bio-Electronics and Nano Systems Laboratory</p>
+          <p style="margin-top: var(--spacing-4);">
+            致力於生物感測、奈米技術與微流體系統的創新研究
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quickLinks">快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">首頁</a></li>
+            <li><a href="about.html" data-i18n="nav.about">關於我們</a></li>
+            <li><a href="members.html" data-i18n="nav.members">成員介紹</a></li>
+            <li><a href="research.html" data-i18n="nav.research">研究領域</a></li>
+            <li><a href="news.html" data-i18n="nav.news">最新消息</a></li>
+            <li><a href="gallery.html" data-i18n="nav.gallery">照片集</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contactInfo">聯絡資訊</h3>
+          <p>
+            <i class="fas fa-map-marker-alt"></i>
+            30013 新竹市光復路二段101號<br>
+            國立清華大學 奈米工程與微系統研究所
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a>
+          </p>
+          <p>
+            <i class="fas fa-phone"></i>
+            +886-3-571-5131 ext. 62405 / 80159
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.followUs">關注我們</h3>
+          <div class="flex gap-4" style="font-size: var(--font-size-2xl);">
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p style="margin-top: var(--spacing-4);">
+            <a href="contact.html" class="btn btn-secondary" data-i18n="btn.contactUs">聯絡我們</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BENS Laboratory, National Tsing Hua University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // 表單提交處理
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // 這裡應該整合後端 API 來處理表單提交
+      // 目前只是示範前端顯示
+      const formSuccess = document.getElementById('formSuccess');
+      formSuccess.style.display = 'block';
+
+      // 重置表單
+      this.reset();
+
+      // 捲動到成功訊息
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // 3 秒後隱藏成功訊息
+      setTimeout(() => {
+        formSuccess.style.display = 'none';
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+/**
+ * CSS Variables - 全域變數設定
+ * BENS Laboratory Website
+ *
+ * 這個檔案定義了整個網站使用的顏色、字體、間距等變數
+ * 修改這裡的值就能快速調整整個網站的設計風格
+ */
+
+:root {
+  /* ========== 顏色系統 ========== */
+
+  /* 主要顏色 - 馬卡龍色系 */
+  --color-primary: #A8D8EA;           /* 馬卡龍藍 - 主要品牌色 */
+  --color-primary-light: #C5E8F3;     /* 淺馬卡龍藍 - hover 狀態 */
+  --color-primary-dark: #7CC4DB;      /* 深馬卡龍藍 - 強調用 */
+
+  /* 輔助顏色 - 馬卡龍色系 */
+  --color-secondary: #FFB6C1;         /* 馬卡龍粉 - 強調色 */
+  --color-secondary-light: #FFC9D1;   /* 淺馬卡龍粉 */
+  --color-secondary-dark: #FF9FB0;    /* 深馬卡龍粉 */
+
+  /* 漸層色 - 馬卡龍色系 */
+  --gradient-primary: linear-gradient(135deg, #A8D8EA 0%, #FFB6C1 100%);
+  --gradient-secondary: linear-gradient(135deg, #FFE4D6 0%, #B4D4FF 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(168, 216, 234, 0.85) 0%, rgba(255, 182, 193, 0.75) 100%);
+
+  /* 中性色 - 馬卡龍調色板 */
+  --color-white: #FFFFFF;
+  --color-black: #2D3748;
+  --color-gray-50: #FFF8F3;           /* 馬卡龍米色 */
+  --color-gray-100: #FFF0E6;          /* 淺馬卡龍米 */
+  --color-gray-200: #FFE4D6;          /* 馬卡龍杏色 */
+  --color-gray-300: #E8D4C4;          /* 馬卡龍棕 */
+  --color-gray-400: #C9B5A0;
+  --color-gray-500: #8B7E74;
+  --color-gray-600: #6D5D52;
+  --color-gray-700: #4A4039;
+  --color-gray-800: #2D3748;
+  --color-gray-900: #1A202C;
+
+  /* 語意化顏色 - 馬卡龍色系 */
+  --color-success: #B8E6B8;           /* 馬卡龍綠 */
+  --color-warning: #FFD4A3;           /* 馬卡龍橙 */
+  --color-error: #FFB3BA;             /* 馬卡龍紅 */
+  --color-info: #B4D4FF;              /* 馬卡龍資訊藍 */
+
+  /* 背景顏色 - 馬卡龍色系 */
+  --bg-primary: #FFF8F3;              /* 馬卡龍米白底色 */
+  --bg-secondary: #FFE4D6;            /* 馬卡龍杏色底 */
+  --bg-dark: #A8D8EA;                 /* 馬卡龍藍底 */
+  --bg-light: #FFFBF7;                /* 極淺馬卡龍米 */
+  --bg-card: #FFFFFF;                 /* 卡片保持純白 */
+  --bg-overlay: rgba(168, 216, 234, 0.3);  /* 馬卡龍藍半透明 */
+
+  /* 文字顏色 - 加深對比度 */
+  --text-primary: #111827;            /* 主要文字 - 更深 */
+  --text-secondary: #374151;          /* 次要文字 - 更深 */
+  --text-light: #6B7280;              /* 淺色文字 */
+  --text-on-dark: #FFFFFF;            /* 深色背景上的文字 */
+  --text-on-primary: #FFFFFF;         /* 主色背景上的文字 */
+
+  /* 邊框顏色 */
+  --border-color: #E5E7EB;
+  --border-color-light: #F3F4F6;
+  --border-color-dark: #D1D5DB;
+
+  /* ========== 字體系統 ========== */
+
+  /* 字體家族 */
+  --font-family-base: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-heading: 'Poppins', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-family-mono: 'Fira Code', 'Courier New', monospace;
+
+  /* 字體大小 */
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.25rem;      /* 20px */
+  --font-size-2xl: 1.5rem;      /* 24px */
+  --font-size-3xl: 1.875rem;    /* 30px */
+  --font-size-4xl: 2.25rem;     /* 36px */
+  --font-size-5xl: 3rem;        /* 48px */
+  --font-size-6xl: 3.75rem;     /* 60px */
+
+  /* 字體粗細 */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* 行高 */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  --line-height-loose: 2;
+
+  /* ========== 間距系統 ========== */
+
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;     /* 4px */
+  --spacing-2: 0.5rem;      /* 8px */
+  --spacing-3: 0.75rem;     /* 12px */
+  --spacing-4: 1rem;        /* 16px */
+  --spacing-5: 1.25rem;     /* 20px */
+  --spacing-6: 1.5rem;      /* 24px */
+  --spacing-8: 2rem;        /* 32px */
+  --spacing-10: 2.5rem;     /* 40px */
+  --spacing-12: 3rem;       /* 48px */
+  --spacing-16: 4rem;       /* 64px */
+  --spacing-20: 5rem;       /* 80px */
+  --spacing-24: 6rem;       /* 96px */
+  --spacing-32: 8rem;       /* 128px */
+
+  /* ========== 圓角系統 ========== */
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;     /* 4px */
+  --radius-base: 0.5rem;    /* 8px */
+  --radius-md: 0.75rem;     /* 12px */
+  --radius-lg: 1rem;        /* 16px */
+  --radius-xl: 1.5rem;      /* 24px */
+  --radius-2xl: 2rem;       /* 32px */
+  --radius-full: 9999px;    /* 完全圓角 */
+
+  /* ========== 陰影系統 ========== */
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+  /* 特殊陰影 */
+  --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 10px 20px rgba(0, 0, 0, 0.15);
+
+  /* ========== 動畫系統 ========== */
+
+  /* 過渡時間 */
+  --transition-fast: 150ms;
+  --transition-base: 300ms;
+  --transition-slow: 500ms;
+
+  /* 過渡曲線 */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 常用過渡 */
+  --transition-all: all var(--transition-base) var(--ease-in-out);
+  --transition-colors: color var(--transition-base) var(--ease-in-out),
+                       background-color var(--transition-base) var(--ease-in-out),
+                       border-color var(--transition-base) var(--ease-in-out);
+  --transition-transform: transform var(--transition-base) var(--ease-in-out);
+
+  /* ========== Z-index 層級 ========== */
+
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+
+  /* ========== 斷點系統 ========== */
+  /* 注意：CSS 變數不能直接用於 media queries，這些只是參考值 */
+
+  --breakpoint-sm: 640px;    /* 手機 */
+  --breakpoint-md: 768px;    /* 平板 */
+  --breakpoint-lg: 1024px;   /* 桌面 */
+  --breakpoint-xl: 1280px;   /* 大桌面 */
+  --breakpoint-2xl: 1536px;  /* 超大桌面 */
+
+  /* ========== 容器寬度 ========== */
+
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+
+  /* ========== 其他設定 ========== */
+
+  /* 最大內容寬度 */
+  --max-width-prose: 65ch;   /* 適合閱讀的文字寬度 */
+  --max-width-content: 1200px;
+
+  /* Hero 區塊高度 */
+  --hero-height: 600px;
+  --hero-height-mobile: 400px;
+}
+
+/* ========== 深色模式支援（預留）========== */
+
+/*
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1F2937;
+    --bg-secondary: #111827;
+    --text-primary: #F9FAFB;
+    --text-secondary: #D1D5DB;
+  }
+}
+*/

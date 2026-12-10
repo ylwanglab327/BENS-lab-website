@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BENS 實驗室參與的國際會議與研討會">
+  <meta name="keywords" content="BENS, 會議, 研討會, 國際會議, Conference">
+  <title>會議參與紀錄 - BENS 實驗室</title>
+
+  <!-- CSS 樣式 -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .conference-hero {
+      position: relative;
+      padding: var(--spacing-16) 0;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .conference-item {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-6);
+      margin-bottom: var(--spacing-6);
+      box-shadow: var(--shadow-md);
+      border-left: 6px solid var(--color-secondary);
+      transition: var(--transition-all);
+    }
+
+    .conference-item:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow-xl);
+      border-left-color: var(--color-primary);
+    }
+
+    .conference-date {
+      display: inline-block;
+      padding: var(--spacing-2) var(--spacing-4);
+      background-color: var(--color-primary);
+      color: white;
+      border-radius: var(--radius-base);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-3);
+      font-size: var(--font-size-sm);
+    }
+
+    .conference-name {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .conference-name a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: var(--transition-colors);
+    }
+
+    .conference-name a:hover {
+      color: var(--color-secondary);
+    }
+
+    .conference-location {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-4);
+      font-size: var(--font-size-base);
+    }
+
+    .conference-location i {
+      color: var(--color-secondary);
+      margin-right: var(--spacing-2);
+    }
+
+    .presentation-list {
+      list-style: none;
+      padding: 0;
+      margin-top: var(--spacing-4);
+    }
+
+    .presentation-list li {
+      padding: var(--spacing-3) 0 var(--spacing-3) var(--spacing-8);
+      position: relative;
+      line-height: var(--line-height-relaxed);
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .presentation-list li:last-child {
+      border-bottom: none;
+    }
+
+    .presentation-list li::before {
+      content: '▸';
+      position: absolute;
+      left: var(--spacing-3);
+      color: var(--color-secondary);
+      font-weight: bold;
+      font-size: var(--font-size-lg);
+    }
+
+    .presenter-name {
+      color: var(--color-primary);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .timeline-header {
+      text-align: center;
+      margin: var(--spacing-12) 0 var(--spacing-8) 0;
+    }
+
+    .year-divider {
+      display: inline-block;
+      padding: var(--spacing-3) var(--spacing-8);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: white;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      box-shadow: var(--shadow-lg);
+      margin: var(--spacing-8) 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-6);
+      margin-bottom: var(--spacing-12);
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: white;
+      padding: var(--spacing-6);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-number {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .stat-label {
+      font-size: var(--font-size-base);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="height: 50px; margin-right: var(--spacing-2); border-radius: var(--radius-base);">
+        BENS Lab
+      </a>
+
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="navbar-link" data-i18n="nav.home">首頁</a></li>
+        <li><a href="about.html" class="navbar-link" data-i18n="nav.about">關於我們</a></li>
+        <li><a href="members.html" class="navbar-link" data-i18n="nav.members">成員介紹</a></li>
+        <li><a href="research.html" class="navbar-link" data-i18n="nav.research">研究領域</a></li>
+        <li><a href="publications.html" class="navbar-link" data-i18n="nav.publications">論文發表</a></li>
+        <li><a href="news.html" class="navbar-link" data-i18n="nav.news">最新消息</a></li>
+        <li><a href="gallery.html" class="navbar-link" data-i18n="nav.gallery">照片集</a></li>
+        <li><a href="contact.html" class="navbar-link" data-i18n="nav.contact">聯絡我們</a></li>
+      </ul>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-option active" data-lang="zh">中</span>
+        <span class="lang-separator">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="開啟選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <section class="conference-hero">
+    <div class="container">
+      <h1 style="font-size: var(--font-size-4xl); margin-bottom: var(--spacing-4);" data-i18n="conferences.heroTitle">會議參與紀錄</h1>
+      <p style="font-size: var(--font-size-xl); opacity: 0.9;" data-i18n="conferences.heroSubtitle">
+        Conference Participation
+      </p>
+      <p style="font-size: var(--font-size-lg); margin-top: var(--spacing-4); opacity: 0.8;" data-i18n="conferences.heroDesc">
+        國際學術會議與研討會發表紀錄
+      </p>
+    </div>
+  </section>
+
+  <!-- 統計資訊 -->
+  <section class="section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">15+</div>
+          <div class="stat-label" data-i18n="conferences.statConferences">參與會議</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40+</div>
+          <div class="stat-label" data-i18n="conferences.statPapers">論文發表</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">10+</div>
+          <div class="stat-label" data-i18n="conferences.statCountries">國家與地區</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2018 會議 -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="year-divider">2018</div>
+
+      <div class="conference-item">
+        <span class="conference-date">2018.05.13</span>
+        <h3 class="conference-name">
+          <a href="http://www.electrochem.org/233" target="_blank" rel="noopener noreferrer">
+            ECS 233rd Meeting
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Seattle, WA, USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>EDL Gated FET Biosensor Array for the Investigation of Ion Channels and Bioelectric Signals of Circulating Tumor Cells - <span class="presenter-name">Anil Kumar Pulikkathodi</span></li>
+          <li>Whole Blood CVD Diagnostics Using Portable FET Biosensor System - <span class="presenter-name">Indu Sarangadharan</span></li>
+          <li>Heavy Metal Ion Detection from Whole Blood Using Ion Selective FET Sensor - <span class="presenter-name">王心莉</span></li>
+          <li>Multiplexed CVD Biomarker Detection in Human Serum Using Aptamer Immobilized High Electron Mobility Transistor - <span class="presenter-name">戴澤宇</span></li>
+          <li>Ultra-High Sensitivity for Lead Ion Detection Beyond the Ideal Nernst Response with AlGaN/GaN High Electron Mobility Transistors (HEMTs) - <span class="presenter-name">謝清彥</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2017 會議 -->
+  <section class="section">
+    <div class="container">
+      <div class="year-divider">2017</div>
+
+      <div class="conference-item">
+        <span class="conference-date">2017.10.01</span>
+        <h3 class="conference-name">
+          <a href="http://www.electrochem.org/232" target="_blank" rel="noopener noreferrer">
+            ECS 232nd Meeting
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> National Harbor, MD (greater Washington, DC area), USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Mercury Selective GaN HEMT Sensor for Dynamic Water Quality Monitoring - <span class="presenter-name">Revathi Sukesan</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2017.05.28</span>
+        <h3 class="conference-name">
+          <a href="http://www.electrochem.org/231" target="_blank" rel="noopener noreferrer">
+            ECS 231st Meeting
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> New Orleans, LA, USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Blood Based Biomarker Detection Using FET Biosensor: Towards Self-Health Management - <span class="presenter-name">Indu Sarangadharan</span></li>
+          <li>Aptamer Functionalized AlGaN/GaN HEMT Biosensor Array for Electrical Enumeration of Circulating Tumor Cells - <span class="presenter-name">Anil Kumar Pulikkathodi</span></li>
+          <li>DNA Detection Mechanism with AlGaN/GaN High Electron Mobility Transistor (HEMT) Biosensor in High Ionic Strength Solution - <span class="presenter-name">陳彥文</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2016 會議 -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="year-divider">2016</div>
+
+      <div class="conference-item">
+        <span class="conference-date">2016.10.02</span>
+        <h3 class="conference-name">
+          <a href="http://www.prime-intl.org/" target="_blank" rel="noopener noreferrer">
+            ECS 230th Meeting
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Honolulu, Hawaii, USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Direct Detection of Low Concentration DNA in High Ionic Strength Solution with AlGaN/GaN High Electron Mobility Transistors - <span class="presenter-name">陳彥文</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2016.05.29</span>
+        <h3 class="conference-name">
+          <a href="http://www.electrochem.org/meetings/biannual/229/" target="_blank" rel="noopener noreferrer">
+            ECS 229th Meeting
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> San Diego, CA, USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Direct Detection of NT-Pro BNP As a Cardiac Biomarker Using High Electron Mobility Transistors in Physiological Salt Environment - <span class="presenter-name">Abiral Tamrakar</span></li>
+          <li>A Novel and Robust Packaging Technology for Miniaturized FET-Based Biosensors with Microfluidic Channels - <span class="presenter-name">許振彬</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2015 會議 -->
+  <section class="section">
+    <div class="container">
+      <div class="year-divider">2015</div>
+
+      <div class="conference-item">
+        <span class="conference-date">2015.11.13</span>
+        <h3 class="conference-name">
+          <a href="http://www.auto2015.ntnu.edu.tw/" target="_blank" rel="noopener noreferrer">
+            Automation 2015
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> NTNU, Taipei, Taiwan
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Novel Electronic Hydroxyl Radical Sensors Using Conductive Polyaniline - <span class="presenter-name">Indu Sarangadharan</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2015.10.11</span>
+        <h3 class="conference-name">
+          <a href="http://www.electrochem.org/meetings/biannual/228/" target="_blank" rel="noopener noreferrer">
+            ECS 228th Meeting
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Phoenix, AZ, USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>AlGaN/GaN High Electron Mobility Transistors for Cardiovascular Disease (CVD) Marker Detection - <span class="presenter-name">Indu Sarangadharan</span></li>
+          <li>Aptamer Immobilized Field-Effect Transistor for Early Diagnostic of Human Immunodeficiency Virus Type 1 (HIV-1) - <span class="presenter-name">Indu Sarangadharan</span></li>
+          <li>Investigation of the Dynamic Relaxation Behavior of Biomolecules Immobilized on Metal Electrode in Time Domain - <span class="presenter-name">許振彬</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2015.05.24</span>
+        <h3 class="conference-name">
+          <a href="http://www.electrochem.org/meetings/biannual/227/" target="_blank" rel="noopener noreferrer">
+            ECS 227th Meeting
+          </a>
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Chicago, IL, USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Dilute Hydrogen Sulfide Sensing Characteristics of a Pt/GaN Schottky Diode - <span class="presenter-name">肖劍鋒</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2015.01.19</span>
+        <h3 class="conference-name">
+          MEMS 2015
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Portugal
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>An Integrated Microfluidic System with Field-Effect-Transistor-Based Biosensors for Automatic Highly-Sensitive C-Reactive Protein Measurement - <span class="presenter-name">朱珈禾</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2014 會議 -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="year-divider">2014</div>
+
+      <div class="conference-item">
+        <span class="conference-date">2014.11.10</span>
+        <h3 class="conference-name">
+          IEEE-NANOMED 2014
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Kaohsiung, Taiwan
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Development of High Sensitivity Cholesterol Sensor based on Ultra-low Sensitivity of H₂O₂ Sensor - <span class="presenter-name">朱珈禾</span></li>
+          <li>Capacitive Current Induced by Double-Strand DNA With Doxorubicin for Biosensor - <span class="presenter-name">許振彬</span></li>
+          <li>A Novel Resistive Sensor based on Polyaniline for Real Time Detection of Hydroxyl Radical - <span class="presenter-name">Indu Sarangadharan</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2014.10.05</span>
+        <h3 class="conference-name">
+          ECS 226th Meeting
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Cancun, Mexico
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>A Novel Ultra-Low Detection Limit Hydrogen Peroxide Sensor Based on Horseradish Peroxidase Immobilized Polyaniline Film - <span class="presenter-name">方冠中</span></li>
+          <li>Capacitive Current Induced by dsDNA for Biosensor Applications - <span class="presenter-name">許振彬</span></li>
+          <li>Investigation of the Hydroxyl Radical Sensor with Conductance Change of Polyaniline - <span class="presenter-name">方容瑩</span></li>
+          <li>Novel Cholesterol Sensor Based on Ultra-Low Detection Limit Hydrogen Peroxide Sensor - <span class="presenter-name">朱珈禾</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2013 會議 -->
+  <section class="section">
+    <div class="container">
+      <div class="year-divider">2013</div>
+
+      <div class="conference-item">
+        <span class="conference-date">2013.10.27</span>
+        <h3 class="conference-name">
+          ECS 224th Meeting
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> San Francisco, CA, USA
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>Investigation of the Current Stability of AlGaN/GaN High Electron Mobility Transistors in Various Liquid/Solid Interface on the Gate Area - <span class="presenter-name">方容瑩</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2013.09.14</span>
+        <h3 class="conference-name">
+          E-MRS 2013 Fall Meeting
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Warsaw, Poland
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>A High Sensitivity Hydrogen Peroxide Sensor with Ultra-Low Detection Limit Based on Enzyme Immobilization and N-Alkylated Poly(Aniline) - <span class="presenter-name">方冠中</span></li>
+        </ul>
+      </div>
+
+      <div class="conference-item">
+        <span class="conference-date">2013.05.14</span>
+        <h3 class="conference-name">
+          ECS 223rd Meeting
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> Toronto, Canada
+        </p>
+        <h4 style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3); color: var(--text-primary);">
+          <span data-i18n="conferences.presentedPapers">發表論文：</span>
+        </h4>
+        <ul class="presentation-list">
+          <li>A Novel Detection of Non-nucleoside Reverse Transcriptase Inhibitors (NNRTIs) for HIV-1 with AlGaN/GaN High Electron Mobility Transistors - <span class="presenter-name">康晏文</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2012 會議 -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="year-divider">2012</div>
+
+      <div class="conference-item">
+        <span class="conference-date">2012.08</span>
+        <h3 class="conference-name">
+          SPIE Optics + Photonics
+        </h3>
+        <p class="conference-location">
+          <i class="fas fa-map-marker-alt"></i> San Diego, CA, USA
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.labName">BENS 實驗室</h3>
+          <p>生物電子與奈米系統實驗室<br>
+          Bio-Electronics and Nano Systems Laboratory</p>
+          <p style="margin-top: var(--spacing-4);">
+            致力於生物感測、奈米技術與微流體系統的創新研究
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quickLinks">快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">首頁</a></li>
+            <li><a href="about.html" data-i18n="nav.about">關於我們</a></li>
+            <li><a href="members.html" data-i18n="nav.members">成員介紹</a></li>
+            <li><a href="research.html" data-i18n="nav.research">研究領域</a></li>
+            <li><a href="news.html" data-i18n="nav.news">最新消息</a></li>
+            <li><a href="gallery.html" data-i18n="nav.gallery">照片集</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contactInfo">聯絡資訊</h3>
+          <p>
+            <i class="fas fa-map-marker-alt"></i>
+            30013 新竹市光復路二段101號<br>
+            國立清華大學 奈米工程與微系統研究所
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a>
+          </p>
+          <p>
+            <i class="fas fa-phone"></i>
+            +886-3-571-5131 ext. 62405 / 80159
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.followUs">關注我們</h3>
+          <div class="flex gap-4" style="font-size: var(--font-size-2xl);">
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p style="margin-top: var(--spacing-4);">
+            <a href="contact.html" class="btn btn-secondary" data-i18n="btn.contactUs">聯絡我們</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BENS Laboratory, National Tsing Hua University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# 編輯器和 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 作業系統
+Thumbs.db
+desktop.ini
+
+# 備份檔案
+*.bak
+*.tmp
+*.old
+*~
+
+# 大型檔案
+*.psd
+*.ai
+*.sketch
+
+# 臨時檔案
+temp/
+tmp/
+
+# 截圖檔（非網站資源）
+images/螢幕擷取畫面*
+
+# Node.js (如果未來使用)
+node_modules/
+package-lock.json
+
+# 環境設定檔（如果有敏感資訊）
+.env
+config.local.js
+
+# 編譯或壓縮後的檔案（如果有建置流程）
+dist/
+build/
+*.min.js
+*.min.css

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BENS 實驗室（生物電子與奈米系統實驗室）- 國立清華大學奈米工程與微系統研究所，專注於生物感測、奈米技術與微流體系統研究">
+  <meta name="keywords" content="BENS, 生物電子, 奈米系統, 清華大學, 生醫工程, 王玉麟">
+  <title>關於我們 - BENS 實驗室</title>
+
+  <!-- CSS 樣式 -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="height: 50px; margin-right: var(--spacing-2); border-radius: var(--radius-base);">
+        BENS Lab
+      </a>
+
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="navbar-link" data-i18n="nav.home">首頁</a></li>
+        <li><a href="about.html" class="navbar-link active" data-i18n="nav.about">關於我們</a></li>
+        <li><a href="members.html" class="navbar-link" data-i18n="nav.members">成員介紹</a></li>
+        <li><a href="research.html" class="navbar-link" data-i18n="nav.research">研究領域</a></li>
+        <li><a href="publications.html" class="navbar-link" data-i18n="nav.publications">論文發表</a></li>
+        <li><a href="news.html" class="navbar-link" data-i18n="nav.news">最新消息</a></li>
+        <li><a href="gallery.html" class="navbar-link" data-i18n="nav.gallery">照片集</a></li>
+        <li><a href="contact.html" class="navbar-link" data-i18n="nav.contact">聯絡我們</a></li>
+      </ul>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-option active" data-lang="zh">中</span>
+        <span class="lang-separator">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="開啟選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <section class="hero" style="min-height: 300px;">
+    <div class="hero-content">
+      <h1 class="hero-title" data-i18n="about.heroTitle">關於我們</h1>
+      <p class="hero-subtitle" data-i18n="about.heroSubtitle">探索生物電子與奈米系統的無限可能</p>
+    </div>
+  </section>
+
+  <!-- 實驗室簡介 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="about.labIntro">實驗室簡介</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8" style="align-items: center;">
+        <div>
+          <h3 class="mb-4">Bio-Electronics and Nano Systems Laboratory</h3>
+          <p class="mb-4">
+            生物電子與奈米系統實驗室（BENS Lab）隸屬於國立清華大學奈米工程與微系統研究所，致力於開發創新的生物感測技術、奈米材料應用與微流體系統。
+          </p>
+          <p class="mb-4">
+            我們的研究結合了生物學、電子工程、材料科學與奈米技術，旨在解決生物醫學領域的關鍵問題，並推動精準醫療與個人化健康管理的發展。
+          </p>
+          <p class="mb-4">
+            實驗室擁有完善的研究設備與跨領域的研究團隊，包含博士生、碩士生與專任研究人員，共同為奈米工程與微系統領域的創新貢獻心力。
+          </p>
+
+          <div class="flex gap-4 mt-8">
+            <div class="card" style="flex: 1; text-align: center;">
+              <div class="card-body">
+                <i class="fas fa-users" style="font-size: 2rem; color: var(--color-secondary); margin-bottom: var(--spacing-2);"></i>
+                <h4 class="card-title" style="font-size: var(--font-size-xl);">15+</h4>
+                <p class="card-text" style="margin: 0;" data-i18n="about.researchMembers">研究成員</p>
+              </div>
+            </div>
+            <div class="card" style="flex: 1; text-align: center;">
+              <div class="card-body">
+                <i class="fas fa-flask" style="font-size: 2rem; color: var(--color-secondary); margin-bottom: var(--spacing-2);"></i>
+                <h4 class="card-title" style="font-size: var(--font-size-xl);">50+</h4>
+                <p class="card-text" style="margin: 0;" data-i18n="about.researchProjects">研究專案</p>
+              </div>
+            </div>
+            <div class="card" style="flex: 1; text-align: center;">
+              <div class="card-body">
+                <i class="fas fa-award" style="font-size: 2rem; color: var(--color-secondary); margin-bottom: var(--spacing-2);"></i>
+                <h4 class="card-title" style="font-size: var(--font-size-xl);">100+</h4>
+                <p class="card-text" style="margin: 0;" data-i18n="about.journalPapers">期刊論文</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <img src="images/intro-1.jpg"
+               alt="BENS 實驗室研究方向"
+               style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主持人介紹 -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="about.piIntro">主持人介紹</h2>
+      </div>
+
+      <div class="card" style="max-width: 1000px; margin: 0 auto;">
+        <div class="grid grid-cols-3" style="gap: 0;">
+          <div style="padding: var(--spacing-8); display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+            <div style="text-align: center;">
+              <img src="images/members/YLWang.jpg"
+                   alt="王玉麟 教授"
+                   style="width: 200px; height: 200px; border-radius: var(--radius-full); object-fit: cover; margin-bottom: var(--spacing-4); box-shadow: var(--shadow-md);">
+              <h3 class="card-title" style="margin-bottom: var(--spacing-2);">王玉麟</h3>
+              <p class="text-gray" style="font-size: var(--font-size-lg); margin-bottom: var(--spacing-4);">Prof. Yu-Lin Wang</p>
+              <div class="flex gap-2" style="justify-content: center;">
+                <a href="mailto:ylwang@mx.nthu.edu.tw" class="btn btn-sm btn-secondary">
+                  <i class="fas fa-envelope"></i> Email
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div style="grid-column: span 2; padding: var(--spacing-8);">
+            <h4 class="mb-4" data-i18n="about.education">學歷</h4>
+            <ul class="mb-6">
+              <li>美國佛羅里達大學 材料科學與工程 博士 (2006-2009)</li>
+              <li>國立台灣大學 化學系 碩士 (1993-1995)</li>
+              <li>東海大學 化學系 學士 (1989-1993)</li>
+            </ul>
+
+            <h4 class="mb-4" data-i18n="about.currentPosition">現職</h4>
+            <ul class="mb-6">
+              <li>國立清華大學 奈米工程與微系統研究所 教授兼所長</li>
+              <li>國立清華大學 工程與系統科學系 合聘教授</li>
+            </ul>
+
+            <h4 class="mb-4" data-i18n="about.academicWorks">學術著作</h4>
+            <p class="mb-6">
+              <a href="https://scholar.google.com/citations?user=STcfD7sAAAAJ&hl=zh-TW&oi=sra"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn btn-primary"
+                 style="display: inline-flex; align-items: center; gap: var(--spacing-2);">
+                <i class="fas fa-graduation-cap"></i>
+                <span data-i18n="btn.googleScholar">查看 Google Scholar 學術著作</span>
+              </a>
+            </p>
+
+            <h4 class="mb-4" data-i18n="about.researchExpertise">研究專長</h4>
+            <div class="flex gap-2" style="flex-wrap: wrap;">
+              <span class="badge badge-primary">生物感測器</span>
+              <span class="badge badge-primary">奈米材料</span>
+              <span class="badge badge-primary">微流體系統</span>
+              <span class="badge badge-primary">電化學分析</span>
+              <span class="badge badge-primary">生物晶片</span>
+              <span class="badge badge-primary">精準醫療</span>
+            </div>
+
+            <h4 class="mb-4 mt-6" data-i18n="about.honorsAwards">榮譽與獎項</h4>
+            <ul>
+              <li>109 年度產學合作績優教師（2020）</li>
+              <li>Analytical Chemistry 期刊封面論文（2021）</li>
+              <li>科技部優秀年輕學者研究計畫</li>
+              <li>多項國際期刊最佳論文獎</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研究方向 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="about.researchDirections">研究方向</h2>
+        <p class="section-description" data-i18n="about.researchDirectionsDesc">
+          我們的研究聚焦於跨領域的生物醫學工程技術，致力於開發創新的診斷與治療方案
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6">
+        <!-- 研究方向 1 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="text-align: center; margin-bottom: var(--spacing-4);">
+              <i class="fas fa-dna" style="font-size: 3rem; color: var(--color-secondary);"></i>
+            </div>
+            <h3 class="card-title" data-i18n="about.bioSensing">生物感測技術</h3>
+            <p class="card-text">
+              開發高靈敏度、高選擇性的生物感測器，用於疾病早期診斷、環境監測與食品安全檢測。
+            </p>
+            <ul style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+              <li>電化學生物感測器</li>
+              <li>光學生物感測器</li>
+              <li>即時檢測系統</li>
+              <li>多重分析平台</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 研究方向 2 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="text-align: center; margin-bottom: var(--spacing-4);">
+              <i class="fas fa-atom" style="font-size: 3rem; color: var(--color-secondary);"></i>
+            </div>
+            <h3 class="card-title" data-i18n="about.nanoMaterials">奈米材料應用</h3>
+            <p class="card-text">
+              合成與應用功能性奈米材料，提升生物感測效能，並開發新型的藥物傳遞系統。
+            </p>
+            <ul style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+              <li>奈米粒子合成</li>
+              <li>表面修飾技術</li>
+              <li>奈米複合材料</li>
+              <li>生物相容性研究</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 研究方向 3 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="text-align: center; margin-bottom: var(--spacing-4);">
+              <i class="fas fa-microchip" style="font-size: 3rem; color: var(--color-secondary);"></i>
+            </div>
+            <h3 class="card-title" data-i18n="about.microfluidics">微流體系統</h3>
+            <p class="card-text">
+              設計與製造微型化的生物分析平台，實現快速、自動化的樣本處理與檢測流程。
+            </p>
+            <ul style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+              <li>Lab-on-a-chip 設計</li>
+              <li>微流道製作</li>
+              <li>整合式分析系統</li>
+              <li>即時監測裝置</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 研究方向 4 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="text-align: center; margin-bottom: var(--spacing-4);">
+              <i class="fas fa-heartbeat" style="font-size: 3rem; color: var(--color-secondary);"></i>
+            </div>
+            <h3 class="card-title" data-i18n="about.precisionMedicine">精準醫療</h3>
+            <p class="card-text">
+              開發個人化的診斷工具，協助醫師進行精準的疾病診斷與治療決策。
+            </p>
+            <ul style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+              <li>癌症標記物檢測</li>
+              <li>液態生物檢體分析</li>
+              <li>單細胞分析</li>
+              <li>基因檢測技術</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 研究方向 5 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="text-align: center; margin-bottom: var(--spacing-4);">
+              <i class="fas fa-vial" style="font-size: 3rem; color: var(--color-secondary);"></i>
+            </div>
+            <h3 class="card-title" data-i18n="about.electrochemistry">電化學分析</h3>
+            <p class="card-text">
+              利用電化學原理開發新型的分析方法，應用於生物分子的定量與動態監測。
+            </p>
+            <ul style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+              <li>循環伏安法分析</li>
+              <li>阻抗譜分析</li>
+              <li>電化學發光</li>
+              <li>電極修飾技術</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 研究方向 6 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="text-align: center; margin-bottom: var(--spacing-4);">
+              <i class="fas fa-laptop-medical" style="font-size: 3rem; color: var(--color-secondary);"></i>
+            </div>
+            <h3 class="card-title" data-i18n="about.smartMedical">智慧醫療裝置</h3>
+            <p class="card-text">
+              結合物聯網與人工智慧技術，開發智慧化的健康監測與疾病管理系統。
+            </p>
+            <ul style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+              <li>穿戴式感測器</li>
+              <li>遠距健康監測</li>
+              <li>資料分析與AI</li>
+              <li>雲端醫療平台</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 實驗室願景 -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="about.labVision">實驗室願景</h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6">
+        <div class="card">
+          <div class="card-body" style="text-align: center;">
+            <i class="fas fa-lightbulb" style="font-size: 3rem; color: var(--color-warning); margin-bottom: var(--spacing-4);"></i>
+            <h3 class="card-title" data-i18n="about.innovativeResearch">創新研究</h3>
+            <p class="card-text" data-i18n="about.innovativeResearchDesc">
+              持續探索前沿科技，開發具有臨床應用價值的創新技術，為生物醫學領域帶來突破性進展。
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body" style="text-align: center;">
+            <i class="fas fa-users-cog" style="font-size: 3rem; color: var(--color-success); margin-bottom: var(--spacing-4);"></i>
+            <h3 class="card-title" data-i18n="about.talentDevelopment">人才培育</h3>
+            <p class="card-text" data-i18n="about.talentDevelopmentDesc">
+              培養具備跨領域知識與實作能力的優秀人才，為台灣生醫產業注入新血輪。
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body" style="text-align: center;">
+            <i class="fas fa-handshake" style="font-size: 3rem; color: var(--color-secondary); margin-bottom: var(--spacing-4);"></i>
+            <h3 class="card-title" data-i18n="about.industryCollaboration">產學合作</h3>
+            <p class="card-text" data-i18n="about.industryCollaborationDesc">
+              積極與產業界合作，將研究成果轉化為實際應用，促進技術轉移與商品化。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 設備與資源 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="about.equipment">設備與資源</h2>
+        <p class="section-description" data-i18n="about.equipmentDesc">
+          實驗室配備完善的研究設備，提供優質的研究環境
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6">
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-microscope" style="color: var(--color-secondary); margin-right: var(--spacing-2);"></i>
+              <span data-i18n="about.bioAnalysis">生物分析設備</span>
+            </h3>
+            <ul>
+              <li>高效液相層析儀（HPLC）</li>
+              <li>紫外可見光光譜儀（UV-Vis）</li>
+              <li>螢光光譜儀</li>
+              <li>電化學工作站</li>
+              <li>細胞培養設備</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-cogs" style="color: var(--color-secondary); margin-right: var(--spacing-2);"></i>
+              <span data-i18n="about.nanoFabrication">微奈米加工設備</span>
+            </h3>
+            <ul>
+              <li>微影製程設備</li>
+              <li>薄膜沉積系統</li>
+              <li>蝕刻設備</li>
+              <li>微流道製作平台</li>
+              <li>表面分析儀器</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-flask" style="color: var(--color-secondary); margin-right: var(--spacing-2);"></i>
+              <span data-i18n="about.materialSynthesis">材料合成設備</span>
+            </h3>
+            <ul>
+              <li>奈米粒子合成系統</li>
+              <li>真空乾燥箱</li>
+              <li>超音波震盪器</li>
+              <li>離心機</li>
+              <li>加熱攪拌器</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-laptop-code" style="color: var(--color-secondary); margin-right: var(--spacing-2);"></i>
+              <span data-i18n="about.dataAnalysis">資料分析軟體</span>
+            </h3>
+            <ul>
+              <li>電化學分析軟體</li>
+              <li>影像處理軟體</li>
+              <li>統計分析工具</li>
+              <li>模擬分析軟體</li>
+              <li>資料庫管理系統</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.labName">BENS 實驗室</h3>
+          <p>生物電子與奈米系統實驗室<br>
+          Bio-Electronics and Nano Systems Laboratory</p>
+          <p style="margin-top: var(--spacing-4);">
+            致力於生物感測、奈米技術與微流體系統的創新研究
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quickLinks">快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">首頁</a></li>
+            <li><a href="about.html" data-i18n="nav.about">關於我們</a></li>
+            <li><a href="members.html" data-i18n="nav.members">成員介紹</a></li>
+            <li><a href="research.html" data-i18n="nav.research">研究領域</a></li>
+            <li><a href="news.html" data-i18n="nav.news">最新消息</a></li>
+            <li><a href="gallery.html" data-i18n="nav.gallery">照片集</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contactInfo">聯絡資訊</h3>
+          <p>
+            <i class="fas fa-map-marker-alt"></i>
+            30013 新竹市光復路二段101號<br>
+            國立清華大學 奈米工程與微系統研究所
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a>
+          </p>
+          <p>
+            <i class="fas fa-phone"></i>
+            +886-3-571-5131 ext. 62405 / 80159
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.followUs">關注我們</h3>
+          <div class="flex gap-4" style="font-size: var(--font-size-2xl);">
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p style="margin-top: var(--spacing-4);">
+            <a href="contact.html" class="btn btn-secondary" data-i18n="btn.contactUs">聯絡我們</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BENS Laboratory, National Tsing Hua University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

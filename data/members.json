@@ -1,0 +1,667 @@
+{
+  "faculty": [
+    {
+      "id": "ylwang",
+      "name": "王玉麟",
+      "nameEn": "Yu-Lin Wang",
+      "title": "教授",
+      "titleEn": "Professor",
+      "role": "principal_investigator",
+      "department": "奈米工程與微系統研究所",
+      "departmentEn": "Institute of NanoEngineering and MicroSystems",
+      "education": [
+        "美國佛羅里達大學 材料科學與工程 博士 (2006-2009)",
+        "國立台灣大學 化學系 碩士 (1993-1995)",
+        "東海大學 化學系 學士 (1989-1993)"
+      ],
+      "research": [
+        "生物感測器",
+        "生物電子學",
+        "化學感測器",
+        "半導體材料",
+        "半導體電子與光電元件"
+      ],
+      "email": "ylwang@mx.nthu.edu.tw",
+      "phone": "+886-3-571-5131 ext. 62405",
+      "office": "台達館 310室",
+      "photo": "images/members/YLWang.jpg",
+      "website": "",
+      "googleScholar": "",
+      "status": "current"
+    }
+  ],
+  "phd_students": [
+    {
+      "id": "edward",
+      "name": "林家楷",
+      "nameEn": "Edward Lin",
+      "title": "博士生",
+      "titleEn": "Ph.D. Student",
+      "role": "phd_student",
+      "year": "112",
+      "education": [
+        "國立清華大學"
+      ],
+      "research": [
+        "High field modulated FET Biosensors"
+      ],
+      "email": "",
+      "photo": "images/members/Edward.jpg",
+      "status": "current"
+    },
+    {
+      "id": "vishal",
+      "name": "Vishal Mani",
+      "nameEn": "Vishal Mani",
+      "title": "博士生",
+      "titleEn": "Ph.D. Student",
+      "role": "phd_student",
+      "year": "111",
+      "education": [
+        "National Tsing Hua University"
+      ],
+      "research": [
+        "Lithography and immobilization processes for FET biosensors"
+      ],
+      "email": "",
+      "photo": "images/members/Vishal.jpg",
+      "status": "current"
+    },
+    {
+      "id": "jeffery",
+      "name": "曾冠誠",
+      "nameEn": "Jeffery Tseng",
+      "title": "博士生",
+      "titleEn": "Ph.D. Student",
+      "role": "phd_student",
+      "year": "112",
+      "education": [
+        "國立清華大學"
+      ],
+      "research": [
+        "Ionophore-Based Electric Double Layer (EDL) Extended-Gate FETs"
+      ],
+      "email": "",
+      "photo": "images/members/jeffery.jpg",
+      "status": "current"
+    }
+  ],
+  "master_students": [
+    {
+      "id": "oliver",
+      "name": "佘怡德",
+      "nameEn": "Oliver She",
+      "title": "碩士生",
+      "titleEn": "M.S. Student",
+      "role": "master_student",
+      "year": "113",
+      "education": [
+        "國立中央大學 生醫科學與工程學系"
+      ],
+      "research": [
+        "生理訊號分析",
+        "嵌入式系統"
+      ],
+      "email": "",
+      "photo": "images/members/Oliver.jpg",
+      "status": "current"
+    },
+    {
+      "id": "sophie",
+      "name": "吳宜芳",
+      "nameEn": "Sophie Wu",
+      "title": "碩士生",
+      "titleEn": "M.S. Student",
+      "role": "master_student",
+      "year": "113",
+      "education": [
+        "國立高雄大學",
+        "國立清華大學 奈米與微系統研究所"
+      ],
+      "research": [
+        "奈米材料",
+        "微系統"
+      ],
+      "email": "",
+      "photo": "images/members/Sophie.jpg",
+      "status": "current"
+    },
+    {
+      "id": "sam",
+      "name": "劉育軒",
+      "nameEn": "Sam Liu",
+      "title": "碩士生",
+      "titleEn": "M.S. Student",
+      "role": "master_student",
+      "year": "112",
+      "education": [
+        "國立清華大學 電機資訊學院學士班",
+        "國立清華大學 半導體學院"
+      ],
+      "research": [
+        "半導體元件"
+      ],
+      "email": "",
+      "photo": "images/members/Sam.jpg",
+      "status": "current"
+    },
+    {
+      "id": "neil",
+      "name": "曾煥為",
+      "nameEn": "Neil Tseng",
+      "title": "碩士生",
+      "titleEn": "M.S. Student",
+      "role": "master_student",
+      "year": "112",
+      "education": [
+        "國立清華大學 動力機械系學士",
+        "國立清華大學 動力機械系碩士"
+      ],
+      "research": [
+        "機械工程"
+      ],
+      "email": "",
+      "photo": "images/members/Neil.jpg",
+      "status": "current"
+    },
+    {
+      "id": "daniel",
+      "name": "謝宗臻",
+      "nameEn": "Daniel Hsieh",
+      "title": "碩士生",
+      "titleEn": "M.S. Student",
+      "role": "master_student",
+      "year": "112",
+      "education": [
+        "國立清華大學 動力機械系學士",
+        "國立清華大學 動力機械系碩士"
+      ],
+      "research": [
+        "機械工程"
+      ],
+      "email": "",
+      "photo": "images/members/Daniel.jpg",
+      "status": "current"
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan",
+      "nameEn": "Rohan",
+      "title": "碩士生",
+      "titleEn": "M.S. Student",
+      "role": "master_student",
+      "year": "111",
+      "education": [
+        "Vel Tech Rangarajan Dr.Sagunthala R&D Institute",
+        "國立清華大學 奈米工程與微系統研究所"
+      ],
+      "research": [
+        "奈米工程"
+      ],
+      "email": "",
+      "photo": "images/members/Rohan.jpg",
+      "status": "current"
+    }
+  ],
+  "research_assistants": [],
+  "alumni": [
+    {
+      "id": "kenney",
+      "name": "許振彬",
+      "nameEn": "Kenney Hsu",
+      "title": "博士",
+      "titleEn": "Ph.D.",
+      "role": "phd_alumni",
+      "year": "100",
+      "graduationYear": "2011",
+      "education": [
+        "國立中正大學 化學暨生物化學研究所"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Kenney.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "anil",
+      "name": "Anil Kumar Pulikkathodi",
+      "nameEn": "Anil Kumar Pulikkathodi",
+      "title": "博士",
+      "titleEn": "Ph.D.",
+      "role": "phd_alumni",
+      "year": "102",
+      "graduationYear": "2013",
+      "education": [
+        "National Tsing Hua University"
+      ],
+      "thesis": "GaN HEMT Biosensors",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Anil.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "indu_phd",
+      "name": "Indu Sarangadharan",
+      "nameEn": "Indu Sarangadharan",
+      "title": "博士",
+      "titleEn": "Ph.D.",
+      "role": "phd_alumni",
+      "year": "104",
+      "graduationYear": "2015",
+      "education": [
+        "National Tsing Hua University"
+      ],
+      "thesis": "High field modulated FET Biosensors",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/INDU_2.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "shinli",
+      "name": "王心莉",
+      "nameEn": "Shin-Li Wang",
+      "title": "博士",
+      "titleEn": "Ph.D.",
+      "role": "phd_alumni",
+      "year": "105",
+      "graduationYear": "2016",
+      "education": [
+        "國立東華大學 材料系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Shinli.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "iric",
+      "name": "黃至正",
+      "nameEn": "Iric Huang",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "99",
+      "graduationYear": "2010",
+      "education": [
+        "國立台灣大學 材料系"
+      ],
+      "thesis": "Biosensors",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Iric.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "johnny",
+      "name": "劉建瑋",
+      "nameEn": "Johnny Liu",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "99",
+      "graduationYear": "2010",
+      "education": [
+        "國立中正大學 化工系"
+      ],
+      "thesis": "ZnO Nanorod",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Johnny_1.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "yenwen",
+      "name": "康晏文",
+      "nameEn": "Yen-Wen Kang",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "101",
+      "graduationYear": "2012",
+      "education": [
+        "國立清華大學 材料學系"
+      ],
+      "thesis": "Non-nucleoside Reverse Transcriptase Inhibitors for HIV-1 sensor",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/YWK.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "kcfang",
+      "name": "方冠中",
+      "nameEn": "KC Fang",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "101",
+      "graduationYear": "2012",
+      "education": [
+        "國立交通大學 材料學系"
+      ],
+      "thesis": "Hydrogen peroxide sensor",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/KCF.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "candy",
+      "name": "方容瑩",
+      "nameEn": "Candy Fang",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "101",
+      "graduationYear": "2012",
+      "education": [
+        "國立清華大學 生醫與環境工程學系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Candy.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "chaho",
+      "name": "朱珈禾",
+      "nameEn": "Chia-Ho Chu",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "102",
+      "graduationYear": "2013",
+      "education": [
+        "國立成功大學 材料系"
+      ],
+      "thesis": "Hydrogen peroxide sensor",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/chaho.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "david",
+      "name": "肖劍鋒",
+      "nameEn": "David Xiao",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "102",
+      "graduationYear": "2013",
+      "education": [
+        "中國地質大學 機械工程學系"
+      ],
+      "thesis": "Hydrogen peroxide sensor",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/David.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "indu_master",
+      "name": "INDU",
+      "nameEn": "INDU",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "102",
+      "graduationYear": "2013",
+      "education": [],
+      "thesis": "Hydrogen peroxide sensor",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/INDU.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "yiting",
+      "name": "陳奕廷",
+      "nameEn": "Yi-Ting Chen",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "102",
+      "graduationYear": "2013",
+      "education": [
+        "國立清華大學 工程系統與科學系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Eatting.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "abiral",
+      "name": "Abiral Regmi",
+      "nameEn": "Abiral Regmi",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "103",
+      "graduationYear": "2014",
+      "education": [],
+      "thesis": "Hydrogen peroxide sensor",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Abiral.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "dennis",
+      "name": "陳彥文",
+      "nameEn": "Dennis Chen",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "104",
+      "graduationYear": "2015",
+      "education": [
+        "國立中山大學 材料與光電科學學系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Dennis.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "tzeyu",
+      "name": "戴澤宇",
+      "nameEn": "Tze-Yu Tai",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "105",
+      "graduationYear": "2016",
+      "education": [
+        "國立海洋大學 機械系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Tzeyu.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "revathi",
+      "name": "Revathi Sukesan",
+      "nameEn": "Revathi Sukesan",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "105",
+      "graduationYear": "2016",
+      "education": [],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Revathi.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "erin",
+      "name": "黃姝文",
+      "nameEn": "Erin Huang",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "106",
+      "graduationYear": "2017",
+      "education": [
+        "台灣科技大學 材料工程學系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Erin.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "jeff",
+      "name": "郭文哲",
+      "nameEn": "Jeff Kuo",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "106",
+      "graduationYear": "2017",
+      "education": [],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Jeff1.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "terry",
+      "name": "謝清彥",
+      "nameEn": "Terry Hsieh",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "106",
+      "graduationYear": "2017",
+      "education": [
+        "國立清華大學 動力機械學系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Terry.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "suman",
+      "name": "Suman Shahim",
+      "nameEn": "Suman Shahim",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "106",
+      "graduationYear": "2017",
+      "education": [],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Suman.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "liangwen",
+      "name": "廖良文",
+      "nameEn": "Liang-Wen Liao",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "107",
+      "graduationYear": "2018",
+      "education": [
+        "國立清華大學 生醫工程與環境科學系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/LiangWen.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "changrun",
+      "name": "吳昌潤",
+      "nameEn": "Chang-Run Wu",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "107",
+      "graduationYear": "2018",
+      "education": [
+        "國立清華大學 工學院學士班"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/ChangRun.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "ray",
+      "name": "沈子睿",
+      "nameEn": "Ray Shen",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "107",
+      "graduationYear": "2018",
+      "education": [
+        "國立台北科技大學 電機工程系"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Ray.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "anupam",
+      "name": "Anupam Ruturaj Tripathy",
+      "nameEn": "Anupam Ruturaj Tripathy",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "107",
+      "graduationYear": "2018",
+      "education": [
+        "National Institute of Science and Technology"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Anupam.jpg",
+      "status": "alumni"
+    },
+    {
+      "id": "sai",
+      "name": "Sai Sudheer",
+      "nameEn": "Sai Sudheer",
+      "title": "碩士",
+      "titleEn": "M.S.",
+      "role": "master_alumni",
+      "year": "107",
+      "graduationYear": "2018",
+      "education": [
+        "Veltech Dr.RR & Dr.SR Technical University"
+      ],
+      "thesis": "",
+      "currentPosition": "",
+      "email": "",
+      "photo": "images/members/Sai.jpg",
+      "status": "alumni"
+    }
+  ]
+}

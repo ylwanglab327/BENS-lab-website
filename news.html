@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BENS 實驗室最新消息 - 活動、會議、獲獎、論文發表等">
+  <meta name="keywords" content="BENS, 最新消息, 活動, 論文, 獲獎, 清華大學">
+  <title>最新消息 - BENS 實驗室</title>
+
+  <!-- CSS 樣式 -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .news-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card .card-text {
+      flex: 1;
+    }
+
+    .news-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-8);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      padding: var(--spacing-3) var(--spacing-5);
+      background-color: var(--bg-secondary);
+      border: 2px solid transparent;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition-all);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-primary);
+      font-size: var(--font-size-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+    }
+
+    .filter-btn:hover {
+      background-color: var(--color-gray-200);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background-color: var(--color-secondary);
+      color: var(--text-on-primary);
+      border-color: var(--color-secondary);
+    }
+
+    .filter-btn i {
+      font-size: var(--font-size-base);
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .news-meta i {
+      margin-right: var(--spacing-1);
+      color: var(--color-secondary);
+    }
+
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto var(--spacing-8) auto;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: var(--spacing-3) var(--spacing-4);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-base);
+      transition: var(--transition-all);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: var(--spacing-16);
+      color: var(--text-secondary);
+    }
+
+    .no-results i {
+      font-size: 4rem;
+      color: var(--color-gray-300);
+      margin-bottom: var(--spacing-4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="height: 50px; margin-right: var(--spacing-2); border-radius: var(--radius-base);">
+        BENS Lab
+      </a>
+
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="navbar-link" data-i18n="nav.home">首頁</a></li>
+        <li><a href="about.html" class="navbar-link" data-i18n="nav.about">關於我們</a></li>
+        <li><a href="members.html" class="navbar-link" data-i18n="nav.members">成員介紹</a></li>
+        <li><a href="research.html" class="navbar-link" data-i18n="nav.research">研究領域</a></li>
+        <li><a href="publications.html" class="navbar-link" data-i18n="nav.publications">論文發表</a></li>
+        <li><a href="news.html" class="navbar-link active" data-i18n="nav.news">最新消息</a></li>
+        <li><a href="gallery.html" class="navbar-link" data-i18n="nav.gallery">照片集</a></li>
+        <li><a href="contact.html" class="navbar-link" data-i18n="nav.contact">聯絡我們</a></li>
+      </ul>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-option active" data-lang="zh">中</span>
+        <span class="lang-separator">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="開啟選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <section class="hero" style="min-height: 300px;">
+    <div class="hero-content">
+      <h1 class="hero-title" data-i18n="news.heroTitle">最新消息</h1>
+      <p class="hero-subtitle" data-i18n="news.heroSubtitle">Lab News & Updates</p>
+    </div>
+  </section>
+
+  <!-- 搜尋與篩選 -->
+  <section class="section" style="padding-top: var(--spacing-12); padding-bottom: 0;">
+    <div class="container">
+      <!-- 搜尋框 -->
+      <div class="search-box">
+        <input type="text"
+               id="searchInput"
+               class="search-input"
+               placeholder="🔍 搜尋消息標題或內容..."
+               data-i18n-placeholder="news.searchPlaceholder">
+      </div>
+
+      <!-- 分類篩選按鈕 -->
+      <div class="filter-buttons" id="filterButtons">
+        <!-- 動態生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 載入狀態 -->
+  <div id="loadingSpinner" class="loading-spinner">
+    <div class="spinner spinner-lg"></div>
+    <p class="mt-4" data-i18n="news.loading">載入最新消息中...</p>
+  </div>
+
+  <!-- 錯誤訊息 -->
+  <div id="errorMessage" class="container" style="display: none;">
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <p data-i18n="news.error">載入最新消息時發生錯誤，請稍後再試。</p>
+    </div>
+  </div>
+
+  <!-- 新聞列表 -->
+  <section class="section">
+    <div class="container">
+      <div id="newsList" class="grid grid-cols-3 gap-6">
+        <!-- 動態生成新聞卡片 -->
+      </div>
+
+      <!-- 無結果提示 -->
+      <div id="noResults" class="no-results" style="display: none;">
+        <i class="fas fa-search"></i>
+        <h3 data-i18n="news.noResults">找不到符合的消息</h3>
+        <p data-i18n="news.noResultsHint">請嘗試使用其他關鍵字或選擇不同的分類</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.labName">BENS 實驗室</h3>
+          <p>生物電子與奈米系統實驗室<br>
+          Bio-Electronics and Nano Systems Laboratory</p>
+          <p style="margin-top: var(--spacing-4);">
+            致力於生物感測、奈米技術與微流體系統的創新研究
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quickLinks">快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">首頁</a></li>
+            <li><a href="about.html" data-i18n="nav.about">關於我們</a></li>
+            <li><a href="members.html" data-i18n="nav.members">成員介紹</a></li>
+            <li><a href="research.html" data-i18n="nav.research">研究領域</a></li>
+            <li><a href="news.html" data-i18n="nav.news">最新消息</a></li>
+            <li><a href="gallery.html" data-i18n="nav.gallery">照片集</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contactInfo">聯絡資訊</h3>
+          <p>
+            <i class="fas fa-map-marker-alt"></i>
+            30013 新竹市光復路二段101號<br>
+            國立清華大學 奈米工程與微系統研究所
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a>
+          </p>
+          <p>
+            <i class="fas fa-phone"></i>
+            +886-3-571-5131 ext. 62405 / 80159
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.followUs">關注我們</h3>
+          <div class="flex gap-4" style="font-size: var(--font-size-2xl);">
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p style="margin-top: var(--spacing-4);">
+            <a href="contact.html" class="btn btn-secondary" data-i18n="btn.contactUs">聯絡我們</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BENS Laboratory, National Tsing Hua University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/news.js"></script>
+</body>
+</html>

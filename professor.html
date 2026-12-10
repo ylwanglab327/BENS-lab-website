@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="王玉麟教授詳細介紹 - BENS 實驗室主持人">
+  <meta name="keywords" content="王玉麟, Yu-Lin Wang, 教授, 清華大學, BENS Lab">
+  <title>王玉麟教授 - BENS 實驗室</title>
+
+  <!-- CSS 樣式 -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .professor-hero {
+      position: relative;
+      padding: var(--spacing-16) 0;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .professor-info-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-8);
+      box-shadow: var(--shadow-xl);
+      margin-top: calc(-1 * var(--spacing-16));
+      position: relative;
+      z-index: 10;
+    }
+
+    .professor-photo {
+      width: 250px;
+      height: 250px;
+      border-radius: var(--radius-full);
+      object-fit: cover;
+      border: 8px solid white;
+      box-shadow: var(--shadow-lg);
+      margin: 0 auto var(--spacing-6) auto;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--spacing-4);
+    }
+
+    .info-table th {
+      background-color: var(--bg-secondary);
+      padding: var(--spacing-3) var(--spacing-4);
+      text-align: left;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-primary);
+      width: 30%;
+      border-bottom: 2px solid var(--color-gray-200);
+    }
+
+    .info-table td {
+      padding: var(--spacing-3) var(--spacing-4);
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .section-divider {
+      height: 3px;
+      background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+      margin: var(--spacing-4) 0;
+      border-radius: var(--radius-base);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: var(--spacing-8);
+      margin-bottom: var(--spacing-6);
+      border-left: 3px solid var(--color-secondary);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: var(--color-secondary);
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--color-secondary);
+    }
+
+    .timeline-period {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-primary);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .timeline-title {
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .timeline-details {
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .timeline-details ul {
+      margin-top: var(--spacing-2);
+      padding-left: var(--spacing-6);
+    }
+
+    .timeline-details li {
+      margin-bottom: var(--spacing-2);
+    }
+
+    .specialty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-4);
+      margin-top: var(--spacing-6);
+    }
+
+    .specialty-item {
+      background-color: var(--bg-light);
+      padding: var(--spacing-4);
+      border-radius: var(--radius-base);
+      border-left: 4px solid var(--color-primary);
+      transition: var(--transition-all);
+    }
+
+    .specialty-item:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .presentation-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .presentation-list li {
+      padding: var(--spacing-4);
+      margin-bottom: var(--spacing-4);
+      background-color: var(--bg-light);
+      border-radius: var(--radius-base);
+      border-left: 4px solid var(--color-secondary);
+      line-height: var(--line-height-relaxed);
+      transition: var(--transition-all);
+    }
+
+    .presentation-list li:hover {
+      background-color: var(--bg-secondary);
+      transform: translateX(8px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="height: 50px; margin-right: var(--spacing-2); border-radius: var(--radius-base);">
+        BENS Lab
+      </a>
+
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="navbar-link" data-i18n="nav.home">首頁</a></li>
+        <li><a href="about.html" class="navbar-link" data-i18n="nav.about">關於我們</a></li>
+        <li><a href="members.html" class="navbar-link active" data-i18n="nav.members">成員介紹</a></li>
+        <li><a href="research.html" class="navbar-link" data-i18n="nav.research">研究領域</a></li>
+        <li><a href="publications.html" class="navbar-link" data-i18n="nav.publications">論文發表</a></li>
+        <li><a href="news.html" class="navbar-link" data-i18n="nav.news">最新消息</a></li>
+        <li><a href="gallery.html" class="navbar-link" data-i18n="nav.gallery">照片集</a></li>
+        <li><a href="contact.html" class="navbar-link" data-i18n="nav.contact">聯絡我們</a></li>
+      </ul>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-option active" data-lang="zh">中</span>
+        <span class="lang-separator">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="開啟選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <section class="professor-hero">
+    <div class="container">
+      <h1 style="font-size: var(--font-size-4xl); margin-bottom: var(--spacing-4);" data-i18n="professor.heroTitle">王玉麟教授</h1>
+      <p style="font-size: var(--font-size-2xl); opacity: 0.9;" data-i18n="professor.heroSubtitleName">Yu-Lin Wang, Ph.D.</p>
+      <p style="font-size: var(--font-size-lg); margin-top: var(--spacing-4); opacity: 0.8;" data-i18n="professor.heroPosition">
+        國立清華大學 奈米工程與微系統研究所 教授
+      </p>
+      <p style="font-size: var(--font-size-lg); opacity: 0.8;" data-i18n="professor.heroRole">
+        生物電子與奈米系統實驗室 主持人
+      </p>
+    </div>
+  </section>
+
+  <!-- 基本資訊卡片 -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="professor-info-card">
+        <div class="grid grid-cols-3 gap-8">
+          <div style="text-align: center;">
+            <img src="images/members/ylwang.jpg" alt="王玉麟教授" class="professor-photo">
+          </div>
+          <div style="grid-column: span 2;">
+            <h2 style="color: var(--color-primary); margin-bottom: var(--spacing-4);" data-i18n="professor.basicInfo">基本資訊</h2>
+            <table class="info-table">
+              <tr>
+                <th><i class="fas fa-graduation-cap"></i> <span data-i18n="professor.education">學歷</span></th>
+                <td>美國佛羅里達大學 材料科學博士</td>
+              </tr>
+              <tr>
+                <th><i class="fas fa-building"></i> <span data-i18n="professor.office">辦公室</span></th>
+                <td>台達館 310 室</td>
+              </tr>
+              <tr>
+                <th><i class="fas fa-phone"></i> <span data-i18n="professor.phone">電話</span></th>
+                <td>03-5715131 轉分機 62405</td>
+              </tr>
+              <tr>
+                <th><i class="fas fa-envelope"></i> Email</th>
+                <td><a href="mailto:ylwang@mx.nthu.edu.tw" style="color: var(--color-primary);">ylwang@mx.nthu.edu.tw</a></td>
+              </tr>
+              <tr>
+                <th><i class="fas fa-user-graduate"></i> Google Scholar</th>
+                <td>
+                  <a href="https://scholar.google.com/citations?user=STcfD7sAAAAJ&hl=zh-TW&oi=sra"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="btn btn-primary btn-sm">
+                    <i class="fas fa-external-link-alt"></i> <span data-i18n="professor.viewPublications">查看學術著作</span>
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 學歷 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-graduation-cap"></i> <span data-i18n="professor.educationSection">Education 學歷</span></h2>
+      <div class="section-divider"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">August 2006 ~ May 2009</div>
+        <div class="timeline-title">Ph.D. 博士</div>
+        <div class="timeline-details">
+          Materials Science and Engineering<br>
+          University of Florida, Gainesville, FL, USA<br>
+          美國佛羅里達大學 材料科學與工程系
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">September 1993 ~ June 1995</div>
+        <div class="timeline-title">Master of Science 碩士</div>
+        <div class="timeline-details">
+          Chemistry, National Taiwan University, Taipei, Taiwan<br>
+          國立台灣大學 化學系
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">September 1989 ~ June 1993</div>
+        <div class="timeline-title">Bachelor of Science 學士</div>
+        <div class="timeline-details">
+          Chemistry, Tunghai University, Taichung, Taiwan<br>
+          東海大學 化學系
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 專長領域 -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-flask"></i> <span data-i18n="professor.specialtySection">Specialty 專長領域</span></h2>
+      <div class="section-divider"></div>
+
+      <div class="specialty-grid">
+        <div class="specialty-item">
+          <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);">
+            <i class="fas fa-dna"></i> Bioelectronics
+          </h3>
+          <p>生物電子學</p>
+        </div>
+
+        <div class="specialty-item">
+          <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);">
+            <i class="fas fa-vial"></i> Biosensors and Chemical Sensors
+          </h3>
+          <p>生物感測器與化學感測器</p>
+        </div>
+
+        <div class="specialty-item">
+          <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);">
+            <i class="fas fa-atom"></i> Semiconductor Materials
+          </h3>
+          <p>半導體材料</p>
+        </div>
+
+        <div class="specialty-item">
+          <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);">
+            <i class="fas fa-microchip"></i> Semiconductor Devices
+          </h3>
+          <p>半導體電子與光電元件 (LEDs, HBTs, TFTs, FETs, HEMTs 等)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研究與工作經歷 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-briefcase"></i> <span data-i18n="professor.experienceSection">Research and Employment Experience 研究與工作經歷</span></h2>
+      <div class="section-divider"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">August 2018 ~ Present</div>
+        <div class="timeline-title">Professor 教授</div>
+        <div class="timeline-details">
+          Institute of NanoEngineering and MicroSystems, National Tsing Hua University, Taiwan<br>
+          國立清華大學 奈米工程與微系統研究所
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">August 2014 ~ July 2018</div>
+        <div class="timeline-title">Associate Professor 副教授</div>
+        <div class="timeline-details">
+          Institute of NanoEngineering and MicroSystems, National Tsing Hua University, Taiwan<br>
+          國立清華大學 奈米工程與微系統研究所
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">August 2010 ~ July 2014</div>
+        <div class="timeline-title">Assistant Professor 助理教授</div>
+        <div class="timeline-details">
+          Institute of NanoEngineering and MicroSystems, National Tsing Hua University, Taiwan<br>
+          國立清華大學 奈米工程與微系統研究所
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">January 2010 ~ June 2010</div>
+        <div class="timeline-title">Postdoctoral Research Associate 博士後研究員</div>
+        <div class="timeline-details">
+          Department of Chemistry, University of Florida<br>
+          美國佛羅里達大學 化學系
+          <ul>
+            <li>DNA bionanotechnology: Design, synthesis, and purification of DNA and the application of DNA in nanotechnology</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">June 2009 ~ December 2009</div>
+        <div class="timeline-title">Postdoctoral Research Associate 博士後研究員</div>
+        <div class="timeline-details">
+          Department of Chemical Engineering, University of Florida<br>
+          美國佛羅里達大學 化學工程系
+          <ul>
+            <li>Design, fabrication and characterization of bio and chemical sensors by using AlGaN/GaN HEMTs</li>
+            <li>Design, fabrication, and characterization of hydrogen sensors</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">August 2006 ~ May 2009</div>
+        <div class="timeline-title">Research Assistant 研究助理</div>
+        <div class="timeline-details">
+          Department of Materials Science and Engineering, University of Florida<br>
+          美國佛羅里達大學 材料科學與工程系
+          <ul>
+            <li>Design, fabrication and characterization of bio and chemical sensors by using AlGaN/GaN HEMTs</li>
+            <li>Design, fabrication, and characterization of the indium zinc oxide (InZnO) thin film transistors</li>
+            <li>Fabrication and characterization of the ZnO light emitting diodes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2005 ~ 2006</div>
+        <div class="timeline-title">Department Manager 部門經理</div>
+        <div class="timeline-details">
+          Department of Failure Analysis and Reliability Assurance, Unimicron Inc., Taoyuan, Taiwan<br>
+          欣興電子股份有限公司 失效分析與可靠度保證部
+          <ul>
+            <li>IC carrier failure analysis and reliability assurance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2004 ~ 2005</div>
+        <div class="timeline-title">Department Manager 部門經理</div>
+        <div class="timeline-details">
+          Department of Photolithography and Etching Process, WIN Semiconductor Corp., Taoyuan, Taiwan<br>
+          穩懋半導體股份有限公司 黃光與蝕刻製程部
+          <ul>
+            <li>Management of processes and equipments of photolithography and etching</li>
+            <li>AlInGaP LED and GaN LED process development</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2001 ~ 2004</div>
+        <div class="timeline-title">Section Manager 課長</div>
+        <div class="timeline-details">
+          Department of Technology Development, Suntek Compound Semiconductor Manufacturing Corp., Hsinchu, Taiwan<br>
+          訊達半導體股份有限公司 技術開發部
+          <ul>
+            <li>InP HBT development: Project granted by Ministry of Economic Affair, R.O.C.</li>
+            <li>InGaP HBT development for GSM & CDMA cell phone & base station power amplifier</li>
+            <li>AlGaAs HBT development for GSM & CDMA cell phone power amplifier</li>
+            <li>AlInGaP LED and GaN LED process development</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">1998 ~ 2001</div>
+        <div class="timeline-title">Engineer 工程師</div>
+        <div class="timeline-details">
+          Department of Research & Development, Taiwan Semiconductor Manufacturing Corp., Hsinchu, Taiwan<br>
+          台灣積體電路製造股份有限公司 研發部
+          <ul>
+            <li>Development of 0.13um, 0.25um, 0.35um logic device in backend process integration</li>
+            <li>Development of 0.16um, 0.25um, 0.35um DRAM process integration</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">1997 ~ 1998</div>
+        <div class="timeline-title">Engineer 工程師</div>
+        <div class="timeline-details">
+          Department of Process Integration, Epistar Corp., Hsinchu, Taiwan<br>
+          晶元光電股份有限公司 製程整合部
+          <ul>
+            <li>Process development of high brightness InAlGaP LEDs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">1995 ~ 1997</div>
+        <div class="timeline-title">Military Service 兵役</div>
+        <div class="timeline-details">
+          1st Lieutenant, Air Force, Taiwan<br>
+          空軍 中尉
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">1993 ~ 1995</div>
+        <div class="timeline-title">Research Assistant 研究助理</div>
+        <div class="timeline-details">
+          Institute of Atomic and Molecular Sciences, Academia Sinica, Taipei, Taiwan<br>
+          中央研究院 原子與分子科學研究所
+          <ul>
+            <li>Study on molecular vibrational modes by theoretical calculation and IR spectroscopy analysis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">1993 ~ 1994</div>
+        <div class="timeline-title">Teaching Assistant 教學助理</div>
+        <div class="timeline-details">
+          Department of Chemistry, National Taiwan University, Taipei, Taiwan<br>
+          國立台灣大學 化學系
+          <ul>
+            <li>Assisting undergraduate students in conducting physical chemistry experiments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 學術演講 -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-microphone-alt"></i> <span data-i18n="professor.presentationsSection">Presentations 學術演講</span></h2>
+      <div class="section-divider"></div>
+
+      <ol class="presentation-list">
+        <li>Yen-Wen Kang, Chih-Lin Lin, Ko-Wei Chang, Wen-Hsin Chang, Gwo-Bin Lee*, and Yu-Lin Wang* (invited speaker), "Rapid C-reactive Protein Detection with AlGaN/GaN High Electron Mobility Transistors in an Integrated Microfluidic System", <strong>ECS 2014</strong>, Orlando, May 11-16, 2014.</li>
+
+        <li>Yu-Lin Wang* (invited speaker), Chih-Cheng Huang, You-Ren Hsu, Yen-Wen Kang, "Identification of ligand-receptor binding affinity using AlGaN/GaN high electron mobility transistors and binding-site models", <strong>8th IEEE NEMS 2013</strong>, Suzhou, China, April 7-10, 2013.</li>
+
+        <li>Chih-Cheng Huang, Geng-Yen Lee, Jen-Inn Chyi, Hui-Teng Cheng, Chen-Pin Hsu, You-Ren Hsu, Yu-Fen Huang, Yu-Lin Wang* (invited speaker) "Identification of the amount of binding sites and dissociation constants of an ligand-receptor complex using AlGaN/GaN high electron mobility transistors", <strong>224th ACS National Meeting</strong>, Philadelphia, PA, Aug. 19-23, 2012.</li>
+
+        <li>Yu-Lin Wang* (invited speaker), "AlGaN/GaN high electron mobility transistors (HEMTs) for ligand-receptor binding affinity study", <strong>10th NAMIS Workshop</strong>, Sendai, Japan, May 28-31, 2012.</li>
+
+        <li>Chih-Cheng Huang, Geng-Yen Lee, Jen-Inn Chyi, Hui-Teng Cheng, Chen-Pin Hsu, You-Ren Hsu, Fan Ren, and Yu-Lin Wang* (invited speaker) "Study of protein-peptide binding affinity using AlGaN/GaN high electron mobility transistors", <strong>ECS 2012</strong>, Honolulu, Oct. 7-12, 2012.</li>
+
+        <li>Yu-Lin Wang (speaker), B. H. Chu, C. Y. Chang, K. H. Chang, Y. Zhang, Q. Sun, J. Han, S. J. Pearton, F. Ren "High Sensitivity of Hydrogen Sensing Through N-polar GaN Schottky Diodes", <strong>MRS 2009</strong>, Boston, Nov. 30-Dec. 4, 2009.</li>
+
+        <li>Yu-Lin Wang, B. H. Chu (speaker), K. H. Chen, C.Y. Chang, T. P. Lele, Y. Tseng, S. J. Pearton, J. Ramage, D. Hooten, A. Dabiran, P. P. Chow, and F. Ren "Real-time detection of botulinum toxin with AlGaN/GaN high electron mobility transistor", <strong>ECS 2009</strong>, San Francisco, CA, May 24-29, 2009.</li>
+
+        <li>Yu-Lin Wang, H. S. Kim, D. P. Norton (speaker), S. J. Pearton, F. Ren "Plasma-Enhanced Chemical Vapor-Deposited SiO2 and SiNx Passivation Effects on ZnO Heterojunction Light Emitting Diodes", <strong>ECS 2008</strong>, Honolulu, HI, October 12-17, 2008.</li>
+
+        <li>Yu-Lin Wang (speaker), H. S. Kim, D. P. Norton, S. J. Pearton, F. Ren "Demonstration of Hydrogen Effects on ZnO LEDs in Current-Voltage and Electroluminescence Characteristics", <strong>ECS 2008</strong>, Phoenix, AZ, May 18-22, 2008.</li>
+
+        <li>Yu-Lin Wang (speaker), Wantae Lim, L. N. Covert, T. J. Anderson, J. Lin, S. J. Pearton, D. P. Norton, F. Ren "Room Temperature Deposited Enhancement Mode and Depletion Mode Indium Zinc Oxide Thin Film Transistors", <strong>ECS 2008</strong>, Phoenix, AZ, May 18-22, 2008.</li>
+
+        <li>Yu-Lin Wang (speaker), L. N. Covert, T. J. Anderson, Wantae Lim, J. Lin, S. J. Pearton, D. P. Norton, J. M. Zavada, F. Ren "Frequency Response and Devices Performance of The Indium Zinc Oxide Thin Film Transistor", <strong>ECS 2007</strong>, Washington D.C., October 7-12, 2007.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 會議組織活動 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-users"></i> <span data-i18n="professor.conferenceSection">Conference/Symposium Activity 會議組織活動</span></h2>
+      <div class="section-divider"></div>
+
+      <ol class="presentation-list">
+        <li><strong>Symposium originator and lead organizer:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">ECS 2017, New Orleans, Louisiana</span>, "Solid-state electronics and photonics in biology and medicine" sponsored by Electronic and Photonic division.</li>
+
+        <li><strong>Symposium originator and lead organizer:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">ECS 2016, San Diego, California</span>, "Solid-state electronics and photonics in biology and medicine" sponsored by Electronic and Photonic division.</li>
+
+        <li><strong>Symposium co-organizer:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">IUMRS-ICAM 2015, Jeju, Korea</span>, "Symposium II: Electronic Materials"</li>
+
+        <li><strong>Symposium originator and lead organizer:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">ECS 2015, Phoenix, Arizona</span>, "Solid-state electronics and photonics in biology and medicine" sponsored by Electronic and Photonic division.</li>
+
+        <li><strong>Symposium lead organizer:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">ECS 2015, Chicago, Illinois</span>, "State-of-the-Art Program on Compound Semiconductors" sponsored by Electronic and Photonic division.</li>
+
+        <li><strong>Symposium originator and lead organizer:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">ECS 2014, Cancun, Mexico</span>, "Solid-state electronics and photonics in biology and medicine" sponsored by Electronic and Photonic division.</li>
+
+        <li><strong>Symposium co-organizer:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">ECS 2014, Orlando, Florida</span> "15th ECS Symposium on Wide-Bandgap Semiconductor Materials & Devices" sponsored by Electronic and Photonic division.</li>
+
+        <li><strong>Symposium session chair:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">8th IEEE NEMS</span>, Suzhou, China, 2013</li>
+
+        <li><strong>Symposium session chair:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">ECS 2012, Honolulu</span>, "State-of-the-art program on compound semiconductors 54 (SOTAPOCS 54): Advances in Wide Bandgap Semiconductors."</li>
+
+        <li><strong>Symposium session chair:</strong> <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">IEEE Sensors 2012</span>, Taipei, "Chemical and Gas Sensors: Graphene and Carbon Nanotube based Sensors."</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.labName">BENS 實驗室</h3>
+          <p>生物電子與奈米系統實驗室<br>
+          Bio-Electronics and Nano Systems Laboratory</p>
+          <p style="margin-top: var(--spacing-4);">
+            致力於生物感測、奈米技術與微流體系統的創新研究
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quickLinks">快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">首頁</a></li>
+            <li><a href="about.html" data-i18n="nav.about">關於我們</a></li>
+            <li><a href="members.html" data-i18n="nav.members">成員介紹</a></li>
+            <li><a href="research.html" data-i18n="nav.research">研究領域</a></li>
+            <li><a href="news.html" data-i18n="nav.news">最新消息</a></li>
+            <li><a href="gallery.html" data-i18n="nav.gallery">照片集</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contactInfo">聯絡資訊</h3>
+          <p>
+            <i class="fas fa-map-marker-alt"></i>
+            30013 新竹市光復路二段101號<br>
+            國立清華大學 奈米工程與微系統研究所
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a>
+          </p>
+          <p>
+            <i class="fas fa-phone"></i>
+            +886-3-571-5131 ext. 62405 / 80159
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.followUs">關注我們</h3>
+          <div class="flex gap-4" style="font-size: var(--font-size-2xl);">
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p style="margin-top: var(--spacing-4);">
+            <a href="contact.html" class="btn btn-secondary" data-i18n="btn.contactUs">聯絡我們</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BENS Laboratory, National Tsing Hua University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

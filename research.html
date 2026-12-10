@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BENS 實驗室研究領域 - 生物感測技術、奈米材料、微流體系統、精準醫療">
+  <meta name="keywords" content="BENS, 研究領域, 生物感測, 奈米材料, 微流體, 清華大學">
+  <title>研究領域 - BENS 實驗室</title>
+
+  <!-- CSS 樣式 -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .research-hero {
+      position: relative;
+      padding: var(--spacing-16) 0;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .research-icon {
+      font-size: 4rem;
+      margin-bottom: var(--spacing-4);
+      opacity: 0.9;
+    }
+
+    .topic-card {
+      height: 100%;
+      transition: var(--transition-all);
+      border: 2px solid transparent;
+    }
+
+    .topic-card:hover {
+      border-color: var(--color-secondary);
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .topic-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--spacing-4) auto;
+      background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .application-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .application-list li {
+      padding: var(--spacing-2) 0;
+      padding-left: var(--spacing-6);
+      position: relative;
+    }
+
+    .application-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--color-secondary);
+      font-weight: bold;
+    }
+
+    .technique-badge {
+      display: inline-block;
+      padding: var(--spacing-2) var(--spacing-4);
+      background-color: var(--bg-secondary);
+      border-radius: var(--radius-base);
+      margin: var(--spacing-1);
+      font-size: var(--font-size-sm);
+      transition: var(--transition-all);
+    }
+
+    .technique-badge:hover {
+      background-color: var(--color-secondary);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .publication-highlight {
+      background: linear-gradient(to right, var(--bg-secondary) 0%, transparent 100%);
+      padding: var(--spacing-6);
+      border-left: 4px solid var(--color-secondary);
+      margin: var(--spacing-4) 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="height: 50px; margin-right: var(--spacing-2); border-radius: var(--radius-base);">
+        BENS Lab
+      </a>
+
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="navbar-link" data-i18n="nav.home">首頁</a></li>
+        <li><a href="about.html" class="navbar-link" data-i18n="nav.about">關於我們</a></li>
+        <li><a href="members.html" class="navbar-link" data-i18n="nav.members">成員介紹</a></li>
+        <li><a href="research.html" class="navbar-link active" data-i18n="nav.research">研究領域</a></li>
+        <li><a href="publications.html" class="navbar-link" data-i18n="nav.publications">論文發表</a></li>
+        <li><a href="news.html" class="navbar-link" data-i18n="nav.news">最新消息</a></li>
+        <li><a href="gallery.html" class="navbar-link" data-i18n="nav.gallery">照片集</a></li>
+        <li><a href="contact.html" class="navbar-link" data-i18n="nav.contact">聯絡我們</a></li>
+      </ul>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-option active" data-lang="zh">中</span>
+        <span class="lang-separator">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="開啟選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <section class="research-hero">
+    <div class="container">
+      <div class="research-icon">
+        <i class="fas fa-flask"></i>
+      </div>
+      <h1 style="font-size: var(--font-size-4xl); margin-bottom: var(--spacing-4);" data-i18n="research.heroTitle">研究領域</h1>
+      <p style="font-size: var(--font-size-xl); opacity: 0.9;" data-i18n="research.heroSubtitle">
+        探索生物電子與奈米系統的前沿科技
+      </p>
+      <p style="font-size: var(--font-size-lg); margin-top: var(--spacing-4); opacity: 0.8;">
+        Bio-Electronics and Nano Systems Research
+      </p>
+    </div>
+  </section>
+
+  <!-- 核心研究方向 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="research.coreResearch">核心研究方向</h2>
+        <p class="section-description" data-i18n="research.coreResearchDesc">
+          我們專注於跨領域的生物醫學工程研究，結合生物學、電子工程、材料科學與奈米技術
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8">
+        <!-- 研究方向 1 -->
+        <div class="card topic-card">
+          <div class="card-body">
+            <div class="topic-icon">
+              <i class="fas fa-dna"></i>
+            </div>
+            <h3 class="card-title" style="text-align: center; margin-bottom: var(--spacing-4);">
+              生物感測技術
+            </h3>
+            <p class="card-text" style="margin-bottom: var(--spacing-4);">
+              開發高靈敏度、高選擇性的生物感測器，應用於疾病早期診斷、環境監測與食品安全檢測。
+            </p>
+            <h4 style="font-size: var(--font-size-base); margin-bottom: var(--spacing-2); color: var(--color-secondary);">
+              <i class="fas fa-cogs"></i> 關鍵技術
+            </h4>
+            <ul class="application-list" style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-4);">
+              <li>電化學生物感測器設計</li>
+              <li>光學生物感測器開發</li>
+              <li>即時檢測系統整合</li>
+              <li>多重分析平台建立</li>
+            </ul>
+            <div style="text-align: center;">
+              <span class="badge badge-primary">電化學</span>
+              <span class="badge badge-primary">光學感測</span>
+              <span class="badge badge-primary">即時檢測</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 研究方向 2 -->
+        <div class="card topic-card">
+          <div class="card-body">
+            <div class="topic-icon">
+              <i class="fas fa-atom"></i>
+            </div>
+            <h3 class="card-title" style="text-align: center; margin-bottom: var(--spacing-4);">
+              奈米材料應用
+            </h3>
+            <p class="card-text" style="margin-bottom: var(--spacing-4);">
+              合成與應用功能性奈米材料，提升生物感測效能，並開發新型的藥物傳遞系統。
+            </p>
+            <h4 style="font-size: var(--font-size-base); margin-bottom: var(--spacing-2); color: var(--color-secondary);">
+              <i class="fas fa-cogs"></i> 關鍵技術
+            </h4>
+            <ul class="application-list" style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-4);">
+              <li>功能性奈米粒子合成</li>
+              <li>表面修飾與功能化</li>
+              <li>奈米複合材料開發</li>
+              <li>生物相容性評估</li>
+            </ul>
+            <div style="text-align: center;">
+              <span class="badge badge-primary">奈米合成</span>
+              <span class="badge badge-primary">表面修飾</span>
+              <span class="badge badge-primary">複合材料</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 研究方向 3 -->
+        <div class="card topic-card">
+          <div class="card-body">
+            <div class="topic-icon">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <h3 class="card-title" style="text-align: center; margin-bottom: var(--spacing-4);">
+              微流體系統
+            </h3>
+            <p class="card-text" style="margin-bottom: var(--spacing-4);">
+              設計與製造微型化的生物分析平台，實現快速、自動化的樣本處理與檢測流程。
+            </p>
+            <h4 style="font-size: var(--font-size-base); margin-bottom: var(--spacing-2); color: var(--color-secondary);">
+              <i class="fas fa-cogs"></i> 關鍵技術
+            </h4>
+            <ul class="application-list" style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-4);">
+              <li>Lab-on-a-chip 設計製作</li>
+              <li>微流道精密加工</li>
+              <li>整合式分析系統</li>
+              <li>自動化檢測裝置</li>
+            </ul>
+            <div style="text-align: center;">
+              <span class="badge badge-primary">微流道</span>
+              <span class="badge badge-primary">Lab-on-chip</span>
+              <span class="badge badge-primary">自動化</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 詳細研究內容 -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="research.detailedResearch">詳細研究內容</h2>
+        <p class="section-description" data-i18n="research.detailedResearchDesc">
+          深入探討我們的核心研究技術與應用成果
+        </p>
+      </div>
+
+      <!-- Section A: AlGaN/GaN HEMT-based biosensors -->
+      <div class="card" style="margin-bottom: var(--spacing-12);">
+        <div class="card-body">
+          <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-6); font-size: var(--font-size-2xl);">
+            A. AlGaN/GaN 高電子移動率電晶體生物感測器
+          </h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--spacing-6);">
+            AlGaN/GaN High Electron Mobility Transistor (HEMT)-based Biosensors
+          </p>
+
+          <!-- Images row 1 -->
+          <div class="grid grid-cols-2 gap-6" style="margin-bottom: var(--spacing-6);">
+            <div style="text-align: center;">
+              <img src="images/research/reserch-1.jpg"
+                   alt="IgG antibody sensor"
+                   style="width: 100%; border-radius: var(--radius-base); box-shadow: var(--shadow-md);">
+            </div>
+            <div style="text-align: center;">
+              <img src="images/research/reserch-2.jpg"
+                   alt="HEMT sensor structure"
+                   style="width: 100%; border-radius: var(--radius-base); box-shadow: var(--shadow-md);">
+            </div>
+          </div>
+
+          <p style="margin-bottom: var(--spacing-4); line-height: var(--line-height-relaxed);">
+            <strong>圖一：</strong>IgG 抗體感測器的電流-電壓特性曲線。此研究展示了 AlGaN/GaN HEMT 在免疫球蛋白 G (IgG) 檢測上的應用，
+            透過表面修飾技術將抗體固定於感測器表面，實現高靈敏度的蛋白質檢測。
+          </p>
+
+          <!-- Image row 2 -->
+          <div style="text-align: center; margin-bottom: var(--spacing-6);">
+            <img src="images/research/reserch-3.jpg"
+                 alt="HIV drug development"
+                 style="width: 100%; max-width: 800px; border-radius: var(--radius-base); box-shadow: var(--shadow-md);">
+          </div>
+
+          <p style="margin-bottom: var(--spacing-6); line-height: var(--line-height-relaxed);">
+            <strong>圖二：</strong>應用於 HIV 藥物開發的感測平台。此技術可用於快速篩選抗病毒藥物，
+            透過即時監測藥物與病毒蛋白的交互作用，加速新藥開發流程。
+          </p>
+
+          <div style="background-color: var(--bg-secondary); padding: var(--spacing-4); border-radius: var(--radius-base); border-left: 4px solid var(--color-primary);">
+            <h4 style="color: var(--color-primary); margin-bottom: var(--spacing-3);">
+              <i class="fas fa-book"></i> 相關研究論文
+            </h4>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: var(--spacing-2);">
+                <i class="fas fa-file-alt" style="color: var(--color-secondary);"></i>
+                <a href="https://scholar.google.com/citations?user=STcfD7sAAAAJ&hl=zh-TW"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="margin-left: var(--spacing-2);">
+                  查看 AlGaN/GaN HEMT 相關論文
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section B: Conducting polymer-based biosensors -->
+      <div class="card">
+        <div class="card-body">
+          <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-6); font-size: var(--font-size-2xl);">
+            B. 導電高分子生物感測器
+          </h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--spacing-6);">
+            Conducting Polymer-based Biosensors
+          </p>
+
+          <!-- Images row -->
+          <div class="grid grid-cols-2 gap-6" style="margin-bottom: var(--spacing-6);">
+            <div style="text-align: center;">
+              <img src="images/research/reserch-4.jpg"
+                   alt="Hydrogen peroxide sensor"
+                   style="width: 100%; border-radius: var(--radius-base); box-shadow: var(--shadow-md);">
+              <p style="margin-top: var(--spacing-3); font-size: var(--font-size-sm); color: var(--text-secondary);">
+                <strong>圖三：</strong>過氧化氫感測器的電化學響應
+              </p>
+            </div>
+            <div style="text-align: center;">
+              <img src="images/research/reserch-5.jpg"
+                   alt="Cholesterol detection"
+                   style="width: 100%; border-radius: var(--radius-base); box-shadow: var(--shadow-md);">
+              <p style="margin-top: var(--spacing-3); font-size: var(--font-size-sm); color: var(--text-secondary);">
+                <strong>圖四：</strong>膽固醇檢測系統的校正曲線
+              </p>
+            </div>
+          </div>
+
+          <p style="margin-bottom: var(--spacing-4); line-height: var(--line-height-relaxed);">
+            導電高分子材料如聚吡咯（polypyrrole）、聚苯胺（polyaniline）等具有良好的生物相容性與電化學特性，
+            是理想的生物感測器材料。我們開發的導電高分子感測器可應用於：
+          </p>
+
+          <div class="grid grid-cols-2 gap-4" style="margin-bottom: var(--spacing-6);">
+            <div style="background-color: var(--bg-primary); padding: var(--spacing-4); border-radius: var(--radius-base);">
+              <h4 style="color: var(--color-secondary); margin-bottom: var(--spacing-2);">
+                <i class="fas fa-flask"></i> 過氧化氫檢測
+              </h4>
+              <p style="font-size: var(--font-size-sm); line-height: var(--line-height-relaxed);">
+                開發高靈敏度的 H₂O₂ 感測器，可應用於食品安全檢測、環境監測，以及作為酵素感測器的基礎平台。
+              </p>
+            </div>
+            <div style="background-color: var(--bg-primary); padding: var(--spacing-4); border-radius: var(--radius-base);">
+              <h4 style="color: var(--color-secondary); margin-bottom: var(--spacing-2);">
+                <i class="fas fa-heartbeat"></i> 膽固醇檢測
+              </h4>
+              <p style="font-size: var(--font-size-sm); line-height: var(--line-height-relaxed);">
+                結合膽固醇氧化酶（cholesterol oxidase）建立即時檢測系統，可用於臨床血脂監測與心血管疾病風險評估。
+              </p>
+            </div>
+          </div>
+
+          <div style="background-color: var(--bg-secondary); padding: var(--spacing-4); border-radius: var(--radius-base); border-left: 4px solid var(--color-primary);">
+            <h4 style="color: var(--color-primary); margin-bottom: var(--spacing-3);">
+              <i class="fas fa-lightbulb"></i> 技術優勢
+            </h4>
+            <ul style="padding-left: var(--spacing-6); line-height: var(--line-height-relaxed);">
+              <li>高靈敏度與選擇性</li>
+              <li>快速響應時間</li>
+              <li>良好的生物相容性</li>
+              <li>易於製備與功能化</li>
+              <li>成本效益高</li>
+            </ul>
+          </div>
+
+          <div style="margin-top: var(--spacing-6); background-color: var(--bg-secondary); padding: var(--spacing-4); border-radius: var(--radius-base); border-left: 4px solid var(--color-primary);">
+            <h4 style="color: var(--color-primary); margin-bottom: var(--spacing-3);">
+              <i class="fas fa-book"></i> 相關研究論文
+            </h4>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: var(--spacing-2);">
+                <i class="fas fa-file-alt" style="color: var(--color-secondary);"></i>
+                <a href="https://scholar.google.com/citations?user=STcfD7sAAAAJ&hl=zh-TW"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="margin-left: var(--spacing-2);">
+                  查看導電高分子感測器相關論文
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 應用領域 -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="research.applications">應用領域</h2>
+        <p class="section-description" data-i18n="research.applicationsDesc">
+          將基礎研究轉化為實際應用，解決臨床與產業的關鍵問題
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8">
+        <!-- 應用 1 -->
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-heartbeat" style="color: var(--color-secondary);"></i>
+              精準醫療與疾病診斷
+            </h3>
+            <p class="card-text" style="margin-bottom: var(--spacing-4);">
+              開發個人化的診斷工具，協助醫師進行精準的疾病診斷與治療決策，推動精準醫療的發展。
+            </p>
+            <ul class="application-list">
+              <li>癌症標記物早期檢測</li>
+              <li>液態生物檢體分析（Liquid Biopsy）</li>
+              <li>單細胞分析技術</li>
+              <li>基因突變檢測</li>
+              <li>疾病進程即時監測</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 應用 2 -->
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-leaf" style="color: var(--color-success);"></i>
+              環境監測與食品安全
+            </h3>
+            <p class="card-text" style="margin-bottom: var(--spacing-4);">
+              開發快速、靈敏的檢測系統，應用於環境污染物監測與食品安全檢驗，保障公共健康。
+            </p>
+            <ul class="application-list">
+              <li>重金屬污染檢測</li>
+              <li>農藥殘留快速篩檢</li>
+              <li>病原菌即時檢測</li>
+              <li>食品添加物分析</li>
+              <li>水質安全監控</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 應用 3 -->
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-pills" style="color: var(--color-warning);"></i>
+              藥物開發與篩選
+            </h3>
+            <p class="card-text" style="margin-bottom: var(--spacing-4);">
+              建立高通量的藥物篩選平台，加速新藥開發流程，降低藥物研發成本。
+            </p>
+            <ul class="application-list">
+              <li>高通量藥物篩選</li>
+              <li>藥物效應評估</li>
+              <li>細胞毒性測試</li>
+              <li>藥物動力學研究</li>
+              <li>標靶藥物開發</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 應用 4 -->
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-laptop-medical" style="color: var(--color-secondary);"></i>
+              智慧醫療裝置
+            </h3>
+            <p class="card-text" style="margin-bottom: var(--spacing-4);">
+              結合物聯網與人工智慧技術，開發智慧化的健康監測與疾病管理系統。
+            </p>
+            <ul class="application-list">
+              <li>穿戴式健康感測器</li>
+              <li>遠距健康監測系統</li>
+              <li>AI 輔助診斷分析</li>
+              <li>雲端醫療數據平台</li>
+              <li>個人化健康管理</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研究技術 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="research.techPlatform">研究技術平台</h2>
+        <p class="section-description" data-i18n="research.techPlatformDesc">
+          整合多種先進技術，建立完整的研究平台
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6">
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-vial" style="color: var(--color-secondary);"></i>
+              電化學分析技術
+            </h3>
+            <div style="margin-top: var(--spacing-4);">
+              <span class="technique-badge">循環伏安法</span>
+              <span class="technique-badge">阻抗譜分析</span>
+              <span class="technique-badge">計時電流法</span>
+              <span class="technique-badge">電化學發光</span>
+              <span class="technique-badge">電極修飾</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-eye" style="color: var(--color-secondary);"></i>
+              光學檢測技術
+            </h3>
+            <div style="margin-top: var(--spacing-4);">
+              <span class="technique-badge">螢光光譜</span>
+              <span class="technique-badge">紫外可見光譜</span>
+              <span class="technique-badge">表面電漿共振</span>
+              <span class="technique-badge">化學發光</span>
+              <span class="technique-badge">顯微影像分析</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-layer-group" style="color: var(--color-secondary);"></i>
+              材料製備技術
+            </h3>
+            <div style="margin-top: var(--spacing-4);">
+              <span class="technique-badge">奈米粒子合成</span>
+              <span class="technique-badge">薄膜沉積</span>
+              <span class="technique-badge">表面功能化</span>
+              <span class="technique-badge">自組裝技術</span>
+              <span class="technique-badge">複合材料製備</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-project-diagram" style="color: var(--color-secondary);"></i>
+              微加工技術
+            </h3>
+            <div style="margin-top: var(--spacing-4);">
+              <span class="technique-badge">微影製程</span>
+              <span class="technique-badge">軟微影</span>
+              <span class="technique-badge">蝕刻技術</span>
+              <span class="technique-badge">PDMS 微流道</span>
+              <span class="technique-badge">3D 列印</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-flask" style="color: var(--color-secondary);"></i>
+              生化分析技術
+            </h3>
+            <div style="margin-top: var(--spacing-4);">
+              <span class="technique-badge">ELISA</span>
+              <span class="technique-badge">PCR</span>
+              <span class="technique-badge">蛋白質分析</span>
+              <span class="technique-badge">核酸檢測</span>
+              <span class="technique-badge">細胞培養</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <i class="fas fa-brain" style="color: var(--color-secondary);"></i>
+              數據分析技術
+            </h3>
+            <div style="margin-top: var(--spacing-4);">
+              <span class="technique-badge">機器學習</span>
+              <span class="technique-badge">統計分析</span>
+              <span class="technique-badge">影像處理</span>
+              <span class="technique-badge">訊號處理</span>
+              <span class="technique-badge">模擬分析</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研究成果亮點 -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="research.researchHighlights">研究成果亮點</h2>
+      </div>
+
+      <div class="publication-highlight">
+        <div class="grid grid-cols-4" style="align-items: center;">
+          <div>
+            <img src="images/gallery/activities/2021-12-22-1.jpg"
+                 alt="Analytical Chemistry 封面"
+                 style="width: 100%; border-radius: var(--radius-base);">
+          </div>
+          <div style="grid-column: span 3; padding-left: var(--spacing-6);">
+            <span class="badge badge-secondary">封面論文</span>
+            <span class="badge badge-primary">高被引論文</span>
+            <h3 style="margin: var(--spacing-3) 0;">
+              新型電化學生物感測平台用於疾病標記物檢測
+            </h3>
+            <p class="text-secondary" style="margin-bottom: var(--spacing-2);">
+              Analytical Chemistry (2021)
+            </p>
+            <p>
+              開發了一種創新的電化學生物感測平台，結合奈米材料與微流體技術，
+              實現了多種癌症標記物的高靈敏度同時檢測。該研究成果獲選為期刊封面論文，
+              並被廣泛引用，展現了在精準醫療領域的重要應用價值。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="publication-highlight">
+        <div class="grid grid-cols-4" style="align-items: center;">
+          <div>
+            <img src="images/gallery/activities/2021-09-24-1.jpg"
+                 alt="產學合作獎"
+                 style="width: 100%; border-radius: var(--radius-base);">
+          </div>
+          <div style="grid-column: span 3; padding-left: var(--spacing-6);">
+            <span class="badge badge-success">產學合作</span>
+            <span class="badge badge-warning">獲獎肯定</span>
+            <h3 style="margin: var(--spacing-3) 0;">
+              109 年度產學合作績優教師
+            </h3>
+            <p class="text-secondary" style="margin-bottom: var(--spacing-2);">
+              國立清華大學 (2020)
+            </p>
+            <p>
+              長期致力於產學合作，成功將多項研究成果技術轉移至產業界，
+              協助企業開發創新的生物檢測產品。透過產學合作計畫，
+              不僅解決了產業技術難題，也為學生提供了寶貴的實務經驗。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作機會 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="research.collaboration">合作機會</h2>
+        <p class="section-description" data-i18n="research.collaborationDesc">
+          歡迎產業界、學術界與我們合作，共同推動生物醫學工程的創新發展
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6">
+        <div class="card" style="text-align: center;">
+          <div class="card-body">
+            <i class="fas fa-handshake" style="font-size: 3rem; color: var(--color-secondary); margin-bottom: var(--spacing-4);"></i>
+            <h3 class="card-title" data-i18n="research.industryCollab">產學合作</h3>
+            <p class="card-text" data-i18n="research.industryCollabDesc">
+              提供技術諮詢、委託研究、技術轉移等多元合作模式，協助企業解決技術問題。
+            </p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top: var(--spacing-4);" data-i18n="btn.discuss">
+              洽談合作
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+          <div class="card-body">
+            <i class="fas fa-users" style="font-size: 3rem; color: var(--color-success); margin-bottom: var(--spacing-4);"></i>
+            <h3 class="card-title" data-i18n="research.academicExchange">學術交流</h3>
+            <p class="card-text" data-i18n="research.academicExchangeDesc">
+              歡迎國內外研究團隊進行學術交流、聯合研究，共同發表高水準學術論文。
+            </p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top: var(--spacing-4);" data-i18n="btn.contactUsBtn">
+              聯繫我們
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+          <div class="card-body">
+            <i class="fas fa-user-graduate" style="font-size: 3rem; color: var(--color-warning); margin-bottom: var(--spacing-4);"></i>
+            <h3 class="card-title" data-i18n="research.recruitStudents">招收學生</h3>
+            <p class="card-text" data-i18n="research.recruitStudentsDesc">
+              每年招收博士生與碩士生，提供完整的訓練與豐富的研究資源，歡迎有志學子加入。
+            </p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top: var(--spacing-4);" data-i18n="btn.applyJoin">
+              申請加入
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.labName">BENS 實驗室</h3>
+          <p>生物電子與奈米系統實驗室<br>
+          Bio-Electronics and Nano Systems Laboratory</p>
+          <p style="margin-top: var(--spacing-4);">
+            致力於生物感測、奈米技術與微流體系統的創新研究
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quickLinks">快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">首頁</a></li>
+            <li><a href="about.html" data-i18n="nav.about">關於我們</a></li>
+            <li><a href="members.html" data-i18n="nav.members">成員介紹</a></li>
+            <li><a href="research.html" data-i18n="nav.research">研究領域</a></li>
+            <li><a href="news.html" data-i18n="nav.news">最新消息</a></li>
+            <li><a href="gallery.html" data-i18n="nav.gallery">照片集</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contactInfo">聯絡資訊</h3>
+          <p>
+            <i class="fas fa-map-marker-alt"></i>
+            30013 新竹市光復路二段101號<br>
+            國立清華大學 奈米工程與微系統研究所
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a>
+          </p>
+          <p>
+            <i class="fas fa-phone"></i>
+            +886-3-571-5131 ext. 62405 / 80159
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.followUs">關注我們</h3>
+          <div class="flex gap-4" style="font-size: var(--font-size-2xl);">
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color: var(--color-gray-300);"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p style="margin-top: var(--spacing-4);">
+            <a href="contact.html" class="btn btn-secondary" data-i18n="btn.contactUs">聯絡我們</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BENS Laboratory, National Tsing Hua University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="國立清華大學生物電子與奈米系統實驗室 - BENS Laboratory, NTHU">
+    <meta name="keywords" content="BENS, 清華大學, 生物電子, 奈米系統, 實驗室">
+    <meta name="author" content="BENS Laboratory">
+    <title>BENS 實驗室 - 生物電子與奈米系統實驗室 | 國立清華大學</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 輪播樣式 -->
+    <style>
+        /* Hero 輪播容器 - 縮小版本 */
+        .hero-carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;  /* 從 600px 改為 400px */
+            overflow: hidden;
+            background: var(--gradient-primary);
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 輪播項目 */
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* 輪播背景 */
+        .carousel-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);  /* 減淡遮罩，讓圖片更清晰 */
+            z-index: 1;
+        }
+
+        /* 輪播內容 */
+        .carousel-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: var(--spacing-8);
+        }
+
+        .carousel-title {
+            font-size: 3.5rem;
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-4);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .carousel-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-3);
+            opacity: 0.95;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .carousel-description {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-6);
+            opacity: 0.9;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        /* 技術網格 */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-6);
+            margin-top: var(--spacing-8);
+        }
+
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-2);
+            padding: var(--spacing-4);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .tech-item i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .tech-item span {
+            font-size: var(--font-size-base);
+            color: white;
+        }
+
+        /* 導航按鈕 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-prev {
+            left: 30px;
+        }
+
+        .carousel-next {
+            right: 30px;
+        }
+
+        /* 指示點 */
+        .carousel-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            gap: var(--spacing-3);
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot:hover {
+            background: rgba(255, 255, 255, 0.7);
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* 動畫 */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 跑馬燈公告 */
+        .announcement-ticker {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a365d 100%);
+            color: white;
+            overflow: hidden;
+            height: 40px;
+            font-size: var(--font-size-sm);
+        }
+
+        .ticker-label {
+            background: var(--color-secondary);
+            padding: 0 var(--spacing-4);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            white-space: nowrap;
+            z-index: 1;
+        }
+
+        .ticker-content {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-track {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker-scroll 30s linear infinite;
+        }
+
+        .ticker-item {
+            color: white;
+            text-decoration: none;
+            padding: 0 var(--spacing-4);
+        }
+
+        .ticker-item:hover {
+            text-decoration: underline;
+        }
+
+        .ticker-separator {
+            opacity: 0.5;
+        }
+
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .hero-carousel {
+                height: 500px;
+            }
+
+            .carousel-title {
+                font-size: 2rem;
+            }
+
+            .carousel-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .carousel-description {
+                font-size: 1rem;
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-4);
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .carousel-prev {
+                left: 15px;
+            }
+
+            .carousel-next {
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 導覽列 ========== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <a href="index.html" class="navbar-logo">
+                <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="height: 50px; margin-right: var(--spacing-2); border-radius: var(--radius-base);">
+                BENS Lab
+            </a>
+
+            <!-- 導覽選單 -->
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html" class="navbar-link active" data-i18n="nav.home">首頁</a></li>
+                <li><a href="about.html" class="navbar-link" data-i18n="nav.about">關於我們</a></li>
+                <li><a href="members.html" class="navbar-link" data-i18n="nav.members">成員介紹</a></li>
+                <li><a href="research.html" class="navbar-link" data-i18n="nav.research">研究領域</a></li>
+                <li><a href="publications.html" class="navbar-link" data-i18n="nav.publications">論文發表</a></li>
+                <li><a href="news.html" class="navbar-link" data-i18n="nav.news">最新消息</a></li>
+                <li><a href="gallery.html" class="navbar-link" data-i18n="nav.gallery">照片集</a></li>
+                <li><a href="contact.html" class="navbar-link" data-i18n="nav.contact">聯絡我們</a></li>
+            </ul>
+
+            <!-- 語言切換按鈕 -->
+            <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+              <span class="lang-option active" data-lang="zh">中</span>
+              <span class="lang-separator">/</span>
+              <span class="lang-option" data-lang="en">EN</span>
+            </button>
+
+            <!-- 漢堡選單按鈕（行動版） -->
+            <button class="navbar-toggle" id="navbarToggle" aria-label="開啟選單">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== 跑馬燈公告 ========== -->
+    <div class="announcement-ticker">
+        <div class="ticker-label">
+            <i class="fas fa-bullhorn"></i>&nbsp; <span data-i18n="index.latestAnnouncement">最新公告</span>
+        </div>
+        <div class="ticker-content">
+            <div class="ticker-track">
+                <a href="news.html" class="ticker-item">
+                    🎉 研究成果榮登 Analytical Chemistry 期刊封面 — Highly Improved Sensitivity of FET Sensors Based on a Pulsed Temperature Profile for Lead Ion Detection
+                </a>
+                <span class="ticker-separator">│</span>
+                <a href="news.html" class="ticker-item">
+                    🎉 恭喜王玉麟老師獲邀擔任 ECS Journal of Solid-State Science and Technology 技術編輯（Technical Editor）
+                </a>
+                <span class="ticker-separator">│</span>
+                <a href="news.html" class="ticker-item">
+                    🎉 研究成果榮登 Analytical Chemistry 期刊封面 — Highly Improved Sensitivity of FET Sensors Based on a Pulsed Temperature Profile for Lead Ion Detection
+                </a>
+                <span class="ticker-separator">│</span>
+                <a href="news.html" class="ticker-item">
+                    🎉 恭喜王玉麟老師獲邀擔任 ECS Journal of Solid-State Science and Technology 技術編輯（Technical Editor）
+                </a>
+                <span class="ticker-separator">│</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Hero 輪播區塊 ========== -->
+    <section class="hero-carousel">
+        <!-- 輪播容器 -->
+        <div class="carousel-container">
+            <!-- 輪播項目 1: 實驗室招生海報 -->
+            <div class="carousel-slide active">
+                <img src="images/gallery/activities/實驗室招生海報.jpg" alt="實驗室招生" class="carousel-bg">
+            </div>
+
+            <!-- 輪播項目 2: 團隊合照 -->
+            <div class="carousel-slide">
+                <img src="images/gallery/activities/Wang_Group2025.jpg" alt="實驗室團隊合照" class="carousel-bg">
+            </div>
+
+            <!-- 輪播項目 3: 聖誕派對 -->
+            <div class="carousel-slide">
+                <img src="images/gallery/activities/Christmas_party2024.jpg" alt="聖誕派對 2024" class="carousel-bg">
+            </div>
+
+            <!-- 輪播項目 4: Analytical Chemistry 封面論文 -->
+            <div class="carousel-slide" style="background: #1a1a2e; cursor: pointer;" onclick="window.location.href='news.html'">
+                <img src="images/news/analchem-cover-2026.jpg" alt="Analytical Chemistry Cover 2026" class="carousel-bg" style="object-fit: contain;">
+            </div>
+        </div>
+
+        <!-- 輪播導航按鈕 -->
+        <button class="carousel-btn carousel-prev" onclick="changeSlide(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn carousel-next" onclick="changeSlide(1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- 輪播指示點 -->
+        <div class="carousel-dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+            <span class="dot" onclick="goToSlide(3)"></span>
+        </div>
+    </section>
+
+    <!-- Banner 說明文字 -->
+    <section class="section bg-light" style="padding: var(--spacing-8) 0;">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="mb-4" style="color: var(--color-primary);" data-i18n="index.labNameZh">生物電子與奈米系統實驗室</h2>
+                <p class="mb-4" style="font-size: var(--font-size-lg); color: var(--text-secondary);" data-i18n="index.labNameEn">
+                    Bio-Electronics and Nano Systems Laboratory
+                </p>
+                <p class="mb-6" style="color: var(--text-primary);" data-i18n="index.labInstitute">
+                    國立清華大學 奈米工程與微系統研究所
+                </p>
+                <div class="flex gap-4 justify-center" style="flex-wrap: wrap;">
+                    <a href="about.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-info-circle"></i>
+                        <span data-i18n="btn.aboutUs">認識我們</span>
+                    </a>
+                    <a href="research.html" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-flask"></i>
+                        <span data-i18n="btn.researchResults">研究成果</span>
+                    </a>
+                    <a href="contact.html" class="btn btn-outline btn-lg">
+                        <i class="fas fa-envelope"></i>
+                        <span data-i18n="btn.contactUs">聯絡我們</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 快速連結 ========== -->
+    <section class="section bg-gray">
+        <div class="container">
+            <div class="grid grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div style="font-size: 3rem; color: var(--color-secondary); margin-bottom: var(--spacing-3);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);" data-i18n="index.teamMembers">團隊成員</h3>
+                    <p class="text-gray" style="margin-bottom: var(--spacing-4);" data-i18n="index.teamDesc">優秀的研究團隊</p>
+                    <a href="members.html" class="btn btn-ghost" data-i18n="btn.viewMore">查看更多</a>
+                </div>
+
+                <div class="text-center">
+                    <div style="font-size: 3rem; color: var(--color-secondary); margin-bottom: var(--spacing-3);">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);" data-i18n="index.researchResults">研究成果</h3>
+                    <p class="text-gray" style="margin-bottom: var(--spacing-4);" data-i18n="index.researchDesc">論文與專利</p>
+                    <a href="research.html" class="btn btn-ghost" data-i18n="btn.viewMore">查看更多</a>
+                </div>
+
+                <div class="text-center">
+                    <div style="font-size: 3rem; color: var(--color-secondary); margin-bottom: var(--spacing-3);">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);" data-i18n="index.latestNews">最新消息</h3>
+                    <p class="text-gray" style="margin-bottom: var(--spacing-4);" data-i18n="index.newsDesc">活動與新聞</p>
+                    <a href="news.html" class="btn btn-ghost" data-i18n="btn.viewMore">查看更多</a>
+                </div>
+
+                <div class="text-center">
+                    <div style="font-size: 3rem; color: var(--color-secondary); margin-bottom: var(--spacing-3);">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-2);" data-i18n="index.labGallery">實驗室相簿</h3>
+                    <p class="text-gray" style="margin-bottom: var(--spacing-4);" data-i18n="index.galleryDesc">精彩瞬間</p>
+                    <a href="gallery.html" class="btn btn-ghost" data-i18n="btn.viewMore">查看更多</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 最新消息 ========== -->
+    <section class="section">
+        <div class="container">
+            <!-- Section 標題 -->
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="index.sectionNews">最新消息</h2>
+                <p class="section-description" data-i18n="index.sectionNewsDesc">
+                    實驗室最新活動、研究成果與獲獎記錄
+                </p>
+            </div>
+
+            <!-- 消息卡片網格 -->
+            <div class="grid grid-cols-3 gap-6">
+                <!-- 消息卡片 1 -->
+                <article class="card">
+                    <img src="images/news/JSS-cover.png"
+                         alt="ECS JSS Technical Editor"
+                         class="card-image"
+                         onerror="this.src='images/placeholder.jpg'">
+                    <div class="card-body">
+                        <div class="flex gap-2" style="margin-bottom: var(--spacing-3);">
+                            <span class="badge badge-primary" data-i18n="index.award">獲獎</span>
+                            <span class="tag">2026</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="index.card1Title">王玉麟老師獲邀擔任 ECS JSS 技術編輯</h3>
+                        <p class="card-text" data-i18n="index.card1Text">
+                            恭喜王玉麟老師獲邀擔任 ECS Journal of Solid-State Science and Technology 之技術編輯（Technical Editor）。
+                        </p>
+                        <div class="flex items-center gap-2 text-gray" style="font-size: var(--font-size-sm);">
+                            <i class="far fa-calendar"></i>
+                            <time datetime="2026-05-05">2026.05.05</time>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="news.html" class="btn btn-sm btn-ghost">
+                            <span data-i18n="btn.readMore">閱讀更多</span> <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 消息卡片 2 -->
+                <article class="card">
+                    <img src="images/news/analchem-cover-2026.jpg"
+                         alt="Analytical Chemistry Cover 2026"
+                         class="card-image"
+                         onerror="this.src='images/placeholder.jpg'">
+                    <div class="card-body">
+                        <div class="flex gap-2" style="margin-bottom: var(--spacing-3);">
+                            <span class="badge badge-secondary" data-i18n="index.paper">論文</span>
+                            <span class="tag">2026</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="index.card2Title">研究成果榮登 Analytical Chemistry 期刊封面</h3>
+                        <p class="card-text" data-i18n="index.card2Text">
+                            實驗室研究成果榮登 Analytical Chemistry 期刊封面，展現 FET 感測器在鉛離子檢測的突破性進展。
+                        </p>
+                        <div class="flex items-center gap-2 text-gray" style="font-size: var(--font-size-sm);">
+                            <i class="far fa-calendar"></i>
+                            <time datetime="2026-04-07">2026.04.07</time>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="news.html" class="btn btn-sm btn-ghost">
+                            <span data-i18n="btn.readMore">閱讀更多</span> <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 消息卡片 3 -->
+                <article class="card">
+                    <img src="images/gallery/activities/Wang_Group2025.jpg"
+                         alt="2025 尾牙活動"
+                         class="card-image"
+                         onerror="this.src='images/placeholder.jpg'">
+                    <div class="card-body">
+                        <div class="flex gap-2" style="margin-bottom: var(--spacing-3);">
+                            <span class="badge badge-primary" data-i18n="index.activity">活動</span>
+                            <span class="tag">2025</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="index.card3Title">2025 尾牙活動圓滿成功</h3>
+                        <p class="card-text" data-i18n="index.card3Text">
+                            本年度實驗室尾牙活動圓滿舉行，全體成員齊聚一堂，共同回顧過去一年的研究成果。
+                        </p>
+                        <div class="flex items-center gap-2 text-gray" style="font-size: var(--font-size-sm);">
+                            <i class="far fa-calendar"></i>
+                            <time datetime="2025-01-15">2025.01.15</time>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="news.html" class="btn btn-sm btn-ghost">
+                            <span data-i18n="btn.readMore">閱讀更多</span> <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 查看更多按鈕 -->
+            <div class="text-center" style="margin-top: var(--spacing-12);">
+                <a href="news.html" class="btn btn-primary btn-lg">
+                    <span data-i18n="btn.viewAll">查看所有消息</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 研究亮點 ========== -->
+    <section class="section bg-gray">
+        <div class="container">
+            <!-- Section 標題 -->
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="index.sectionHighlights">研究亮點</h2>
+                <p class="section-description" data-i18n="index.sectionHighlightsDesc">
+                    實驗室重要研究成果與突破
+                </p>
+            </div>
+
+            <!-- 研究亮點內容 -->
+            <div class="grid grid-cols-2 gap-8">
+                <div class="flex items-center">
+                    <div>
+                        <h3 style="font-size: var(--font-size-2xl); color: var(--color-primary); margin-bottom: var(--spacing-4);">
+                            <i class="fas fa-award" style="color: var(--color-secondary);"></i>
+                            <span data-i18n="index.highlight1Title">109 年產學合作績優教師</span>
+                        </h3>
+                        <p style="color: var(--text-secondary); line-height: var(--line-height-relaxed); margin-bottom: var(--spacing-4);" data-i18n="index.highlight1Desc">
+                            王玉麟教授榮獲清華大學 109 年度產學合作績優教師獎，表彰其在產學合作上的卓越貢獻。
+                        </p>
+                        <a href="research.html" class="btn btn-secondary">
+                            <span data-i18n="btn.learnMore">了解更多</span> <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <img src="images/gallery/activities/2021-09-24-1.jpg"
+                         alt="產學合作績優教師"
+                         style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);"
+                         onerror="this.src='images/placeholder.jpg'">
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <img src="images/gallery/activities/2021-12-22-1.jpg"
+                         alt="Analytical Chemistry Cover"
+                         style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);"
+                         onerror="this.src='images/placeholder.jpg'">
+                </div>
+                <div class="flex items-center">
+                    <div>
+                        <h3 style="font-size: var(--font-size-2xl); color: var(--color-primary); margin-bottom: var(--spacing-4);">
+                            <i class="fas fa-newspaper" style="color: var(--color-secondary);"></i>
+                            <span data-i18n="index.highlight2Title">Analytical Chemistry 封面論文</span>
+                        </h3>
+                        <p style="color: var(--text-secondary); line-height: var(--line-height-relaxed); margin-bottom: var(--spacing-4);" data-i18n="index.highlight2Desc">
+                            實驗室研究成果登上國際頂尖期刊 Analytical Chemistry 封面，展現在生物感測領域的創新突破。
+                        </p>
+                        <a href="research.html" class="btn btn-secondary">
+                            <span data-i18n="btn.learnMore">了解更多</span> <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 頁腳 ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- 關於實驗室 -->
+                <div class="footer-section">
+                    <img src="images/logo/lab-logo.jpg" alt="BENS Lab Logo" style="max-width: 120px; margin-bottom: var(--spacing-4); border-radius: var(--radius-base);">
+                    <h3 data-i18n="footer.labName">BENS 實驗室</h3>
+                    <p data-i18n="footer.labFullName">生物電子與奈米系統實驗室</p>
+                    <p>Bioelectronics and Nanosystems Laboratory</p>
+                    <p style="margin-top: var(--spacing-4);" data-i18n="footer.institute">
+                        國立清華大學<br>
+                        奈米工程與微系統研究所
+                    </p>
+                </div>
+
+                <!-- 快速連結 -->
+                <div class="footer-section">
+                    <h3 data-i18n="footer.quickLinks">快速連結</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html" data-i18n="nav.about">關於我們</a></li>
+                        <li><a href="members.html" data-i18n="nav.members">成員介紹</a></li>
+                        <li><a href="research.html" data-i18n="nav.research">研究領域</a></li>
+                        <li><a href="news.html" data-i18n="nav.news">最新消息</a></li>
+                        <li><a href="gallery.html" data-i18n="nav.gallery">照片集</a></li>
+                    </ul>
+                </div>
+
+                <!-- 聯絡資訊 -->
+                <div class="footer-section">
+                    <h3 data-i18n="footer.contactInfo">聯絡我們</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            03-5715131 ext. 62405 (<span data-i18n="index.profOffice">教授辦公室</span>)
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            03-5715131 ext. 80159 (<span data-i18n="index.studentLab">學生研究室</span>)
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:ylwang@mx.nthu.edu.tw">ylwang@mx.nthu.edu.tw</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-i18n="footer.address">新竹市光復路二段 101 號</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 社群媒體（可選） -->
+                <div class="footer-section">
+                    <h3 data-i18n="footer.followUs">追蹤我們</h3>
+                    <div class="flex gap-4" style="font-size: var(--font-size-2xl); margin-top: var(--spacing-4);">
+                        <a href="#" style="color: var(--color-gray-400); transition: var(--transition-colors);"
+                           onmouseover="this.style.color='var(--color-white)'"
+                           onmouseout="this.style.color='var(--color-gray-400)'">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" style="color: var(--color-gray-400); transition: var(--transition-colors);"
+                           onmouseover="this.style.color='var(--color-white)'"
+                           onmouseout="this.style.color='var(--color-gray-400)'">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://nthuylwang.wixsite.com/bens" target="_blank"
+                           style="color: var(--color-gray-400); transition: var(--transition-colors);"
+                           onmouseover="this.style.color='var(--color-white)'"
+                           onmouseout="this.style.color='var(--color-gray-400)'">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 版權資訊 -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 BENS Laboratory, National Tsing Hua University. All rights reserved.</p>
+                <p style="margin-top: var(--spacing-2);" data-i18n="footer.copyright">
+                    生物電子與奈米系統實驗室 | 國立清華大學
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JavaScript ========== -->
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- 輪播 JavaScript -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        let autoPlayInterval;
+
+        // 切換幻燈片
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            resetAutoPlay();
+        }
+
+        // 跳到特定幻燈片
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+
+            currentSlide = index;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            resetAutoPlay();
+        }
+
+        // 自動播放
+        function autoPlay() {
+            autoPlayInterval = setInterval(() => {
+                changeSlide(1);
+            }, 5000); // 每 5 秒切換一次
+        }
+
+        // 重設自動播放
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            autoPlay();
+        }
+
+        // 鍵盤導航
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // 啟動自動播放
+        autoPlay();
+
+        // 暫停/恢復自動播放（當滑鼠懸停時）
+        const carousel = document.querySelector('.hero-carousel');
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(autoPlayInterval);
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            autoPlay();
+        });
+    </script>
+</body>
+</html>

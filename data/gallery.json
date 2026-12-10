@@ -1,0 +1,262 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "name": "全部照片",
+      "nameEn": "All Photos",
+      "icon": "fas fa-images"
+    },
+    {
+      "id": "team",
+      "name": "團隊合照",
+      "nameEn": "Team Photos",
+      "icon": "fas fa-users"
+    },
+    {
+      "id": "activities",
+      "name": "實驗室活動",
+      "nameEn": "Lab Activities",
+      "icon": "fas fa-calendar-alt"
+    },
+    {
+      "id": "conferences",
+      "name": "會議參與",
+      "nameEn": "Conferences",
+      "icon": "fas fa-chalkboard-teacher"
+    },
+    {
+      "id": "awards",
+      "name": "獲獎記錄",
+      "nameEn": "Awards",
+      "icon": "fas fa-trophy"
+    }
+  ],
+  "photos": [
+    {
+      "id": "photo001",
+      "title": "2025 實驗室尾牙活動",
+      "titleEn": "2025 Year-End Party",
+      "description": "2025 年度實驗室尾牙活動，全體成員齊聚一堂，歡慶一年的豐收成果。",
+      "category": "activities",
+      "date": "2025-01-15",
+      "image": "images/gallery/activities/Wang_Group2025.jpg",
+      "tags": ["尾牙", "團隊活動", "2025"],
+      "featured": true
+    },
+    {
+      "id": "photo002",
+      "title": "2024 聖誕派對",
+      "titleEn": "2024 Christmas Party",
+      "description": "實驗室聖誕派對，充滿歡樂與溫馨的節日氣氛。",
+      "category": "activities",
+      "date": "2024-12-20",
+      "image": "images/gallery/activities/Christmas_party2024.jpg",
+      "tags": ["聖誕節", "派對", "2024"],
+      "featured": true
+    },
+    {
+      "id": "photo003",
+      "title": "2023 波士頓會議",
+      "titleEn": "2023 Boston Conference",
+      "description": "實驗室成員參加 2023 年波士頓國際學術會議。",
+      "category": "conferences",
+      "date": "2023-06-15",
+      "image": "images/gallery/conferences/202306 boston.jpg",
+      "tags": ["會議", "Boston", "國際交流", "2023"],
+      "featured": true
+    },
+    {
+      "id": "photo004",
+      "title": "109 年度產學合作績優教師",
+      "titleEn": "Outstanding Industry-Academia Collaboration Award",
+      "description": "王玉麟教授榮獲 109 年度產學合作績優教師獎項。",
+      "category": "awards",
+      "date": "2021-09-24",
+      "image": "images/gallery/activities/2021-09-24-1.jpg",
+      "tags": ["獲獎", "產學合作", "王玉麟教授"],
+      "featured": false
+    },
+    {
+      "id": "photo005",
+      "title": "Analytical Chemistry 期刊封面",
+      "titleEn": "Analytical Chemistry Cover",
+      "description": "實驗室研究成果登上 Analytical Chemistry 期刊封面。",
+      "category": "awards",
+      "date": "2021-12-22",
+      "image": "images/gallery/activities/2021-12-22-1.jpg",
+      "tags": ["論文", "封面", "Analytical Chemistry"],
+      "featured": false
+    },
+    {
+      "id": "photo006",
+      "title": "2021 聖誕派對",
+      "titleEn": "2021 Christmas Party",
+      "description": "2021 年聖誕節慶祝活動，歡樂的氣氛充滿整個實驗室。",
+      "category": "activities",
+      "date": "2021-12-23",
+      "image": "images/gallery/activities/2021-12-23-1.jpg",
+      "tags": ["聖誕節", "派對", "2021"],
+      "featured": false
+    },
+    {
+      "id": "photo007",
+      "title": "2021 感恩節活動",
+      "titleEn": "2021 Thanksgiving",
+      "description": "實驗室感恩節活動，成員們共享美食與歡樂時光。",
+      "category": "activities",
+      "date": "2021-11-24",
+      "image": "images/gallery/activities/2021-11-24-1.jpg",
+      "tags": ["感恩節", "團隊活動", "2021"],
+      "featured": false
+    },
+    {
+      "id": "photo008",
+      "title": "2020 聖誕派對",
+      "titleEn": "2020 Christmas Party",
+      "description": "2020 年度聖誕派對，即使在疫情期間也充滿溫暖。",
+      "category": "activities",
+      "date": "2020-12-09",
+      "image": "images/gallery/activities/2020-12-09-1.jpg",
+      "tags": ["聖誕節", "派對", "2020"],
+      "featured": false
+    },
+    {
+      "id": "photo009",
+      "title": "2019 尾牙活動",
+      "titleEn": "2019 Year-End Party",
+      "description": "2019 年度尾牙活動，豐盛的餐點與精彩的活動。",
+      "category": "activities",
+      "date": "2019-01-18",
+      "image": "images/gallery/activities/2019_118_1.jpg",
+      "tags": ["尾牙", "團隊活動", "2019"],
+      "featured": false
+    },
+    {
+      "id": "photo010",
+      "title": "2018 聖誕派對",
+      "titleEn": "2018 Christmas Party",
+      "description": "2018 年聖誕派對，歡樂的節日慶祝活動。",
+      "category": "activities",
+      "date": "2018-12-25",
+      "image": "images/gallery/activities/2018Christmas Party.jpg",
+      "tags": ["聖誕節", "派對", "2018"],
+      "featured": false
+    },
+    {
+      "id": "photo011",
+      "title": "ECS 223 會議",
+      "titleEn": "ECS 223 Meeting",
+      "description": "參加 ECS 223 國際電化學會議。",
+      "category": "conferences",
+      "date": "2023-05-01",
+      "image": "images/gallery/conferences/ECS-223-01.jpg",
+      "tags": ["會議", "ECS", "電化學"],
+      "featured": false
+    },
+    {
+      "id": "photo012",
+      "title": "E-MRS 2013 秋季會議",
+      "titleEn": "E-MRS 2013 Fall Meeting",
+      "description": "參加歐洲材料研究學會 2013 年秋季會議。",
+      "category": "conferences",
+      "date": "2013-09-15",
+      "image": "images/gallery/conferences/E-MRS-2013_Fall.jpg",
+      "tags": ["會議", "E-MRS", "材料科學"],
+      "featured": false
+    },
+    {
+      "id": "photo013",
+      "title": "NAMIS 會議",
+      "titleEn": "NAMIS Conference",
+      "description": "參加奈米科技與微系統國際會議。",
+      "category": "conferences",
+      "date": "2022-08-10",
+      "image": "images/gallery/conferences/NAMIS.jpg",
+      "tags": ["會議", "NAMIS", "奈米科技"],
+      "featured": false
+    },
+    {
+      "id": "photo014",
+      "title": "Toronto 國際會議",
+      "titleEn": "Toronto International Conference",
+      "description": "實驗室成員參加多倫多舉辦的國際學術會議。",
+      "category": "conferences",
+      "date": "2022-06-20",
+      "image": "images/gallery/conferences/toronto_web_banner.jpg",
+      "tags": ["會議", "Toronto", "國際交流"],
+      "featured": false
+    },
+    {
+      "id": "photo015",
+      "title": "實驗室團隊合照 2024",
+      "titleEn": "Lab Team Photo 2024",
+      "description": "2024 年度實驗室全體成員合照。",
+      "category": "team",
+      "date": "2024-09-01",
+      "image": "images/gallery/activities/Wang_Group2025.jpg",
+      "tags": ["團隊", "合照", "2024"],
+      "featured": false
+    },
+    {
+      "id": "photo016",
+      "title": "2021 中秋節活動",
+      "titleEn": "2021 Mid-Autumn Festival",
+      "description": "實驗室中秋節慶祝活動，品嚐月餅與柚子。",
+      "category": "activities",
+      "date": "2021-09-21",
+      "image": "images/gallery/activities/2021-09-21-1.jpg",
+      "tags": ["中秋節", "團隊活動", "2021"],
+      "featured": false
+    },
+    {
+      "id": "photo017",
+      "title": "2020 團隊聚餐",
+      "titleEn": "2020 Team Dinner",
+      "description": "實驗室團隊聚餐活動，增進成員情誼。",
+      "category": "activities",
+      "date": "2020-10-15",
+      "image": "images/gallery/activities/2020-10-15-1.jpg",
+      "tags": ["聚餐", "團隊活動", "2020"],
+      "featured": false
+    },
+    {
+      "id": "photo018",
+      "title": "2019 聖誕派對",
+      "titleEn": "2019 Christmas Party",
+      "description": "2019 年聖誕派對，溫馨歡樂的節日氣氛。",
+      "category": "activities",
+      "date": "2019-12-24",
+      "image": "images/gallery/activities/2019-12-24-1.jpg",
+      "tags": ["聖誕節", "派對", "2019"],
+      "featured": false
+    },
+    {
+      "id": "photo019",
+      "title": "2018 尾牙活動",
+      "titleEn": "2018 Year-End Party",
+      "description": "2018 年度尾牙活動，豐富的餐點與娛樂節目。",
+      "category": "activities",
+      "date": "2018-01-20",
+      "image": "images/gallery/activities/2018_120_1.jpg",
+      "tags": ["尾牙", "團隊活動", "2018"],
+      "featured": false
+    },
+    {
+      "id": "photo020",
+      "title": "實驗室日常研究",
+      "titleEn": "Daily Lab Research",
+      "description": "實驗室日常研究工作的精彩瞬間。",
+      "category": "team",
+      "date": "2023-03-15",
+      "image": "images/gallery/activities/Wang_Group2025.jpg",
+      "tags": ["研究", "日常", "團隊"],
+      "featured": false
+    }
+  ],
+  "settings": {
+    "photosPerPage": 12,
+    "defaultView": "grid",
+    "enableLightbox": true,
+    "enableDownload": false
+  }
+}
